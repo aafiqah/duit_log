@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app/app.dart';
-import 'bootstrap/bootstrap.dart';
+import 'bootstrap/index.dart';
 
 Future<void> main() async {
   await bootstrap(() async {

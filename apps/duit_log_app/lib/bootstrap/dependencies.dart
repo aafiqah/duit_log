@@ -1,7 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../config/env.dart';
+import '../config/index.dart';
 
 final getIt = GetIt.instance;
 
