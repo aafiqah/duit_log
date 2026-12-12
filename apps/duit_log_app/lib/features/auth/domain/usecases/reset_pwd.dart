@@ -5,9 +5,7 @@ class ResetPassword {
 
   final AuthRepository _repository;
 
-  Future<void> call({
-    required String email,
-  }) {
+  Future<void> call({required String email}) {
     return _repository.resetPassword(email: email);
   }
 }

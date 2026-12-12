@@ -9,8 +9,7 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthUser? get currentUser => _remoteDataSource.currentUser;
 
   @override
-  Stream<AuthUser?> get authStateChanges =>
-      _remoteDataSource.authStateChanges;
+  Stream<AuthUser?> get authStateChanges => _remoteDataSource.authStateChanges;
 
   @override
   Future<AuthUser> signIn({
@@ -30,14 +29,8 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<AuthUser?> signUp({
-    required String email,
-    required String password,
-  }) {
-    return _remoteDataSource.signUp(
-      email: email,
-      password: password,
-    );
+  Future<AuthUser?> signUp({required String email, required String password}) {
+    return _remoteDataSource.signUp(email: email, password: password);
   }
 
   @override
@@ -46,9 +39,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<void> resetPassword({
-    required String email,
-  }) {
+  Future<void> resetPassword({required String email}) {
     return _remoteDataSource.resetPassword(email: email);
   }
 }

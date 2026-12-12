@@ -1,22 +1,24 @@
 part of 'auth_bloc.dart';
 
+enum AuthStatus { unknown, authenticated, unauthenticated }
+
+enum AuthOperation { idle, signingIn, signingUp, signingOut, resettingPassword }
+
 @freezed
 sealed class AuthState with _$AuthState {
-  const factory AuthState.initial() = AuthInitial;
+  const factory AuthState({
+    @Default(AuthStatus.unknown) AuthStatus status,
+    AuthUser? user,
+    @Default(AuthOperation.idle) AuthOperation operation,
+    String? errorMessage,
+    String? successMessage,
+  }) = _AuthState;
 
-  const factory AuthState.loading() = AuthLoading;
-
-  const factory AuthState.authenticated({
-    required AuthUser user,
-  }) = AuthAuthenticated;
-
-  const factory AuthState.unauthenticated({
-    String? message,
-  }) = AuthUnauthenticated;
-
-  const factory AuthState.passwordResetSent() = AuthPasswordResetSent;
-
-  const factory AuthState.failure({
-    required String message,
-  }) = AuthFailure;
+  factory AuthState.initial() => AuthState(
+    status: AuthStatus.unknown,
+    user: null,
+    operation: AuthOperation.idle,
+    errorMessage: null,
+    successMessage: null,
+  );
 }

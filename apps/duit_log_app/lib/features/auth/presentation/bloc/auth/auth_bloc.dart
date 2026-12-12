@@ -17,7 +17,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required this._signOut,
     required this._resetPassword,
     required Stream<AuthUser?> authStateChanges,
-  })  : super(const AuthState.initial()) {
+  }) : super(AuthState.initial()) {
     on<AuthStatusChanged>(_onAuthStatusChanged);
     on<AuthSignInRequested>(_onSignInRequested);
     on<AuthSignUpRequested>(_onSignUpRequested);
@@ -42,94 +42,194 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   late final StreamSubscription<AuthUser?> _authSubscription;
 
-  void _onAuthStatusChanged(
-    AuthStatusChanged event,
-    Emitter<AuthState> emit,
-  ) {
+  // ---------------------------------------------------------------------------
+  // Authentication status
+  // ---------------------------------------------------------------------------
+
+  void _onAuthStatusChanged(AuthStatusChanged event, Emitter<AuthState> emit) {
     final user = event.user;
 
-    if (user == null) {
-      emit(const AuthState.unauthenticated());
-    } else {
-      emit(AuthState.authenticated(user: user));
-    }
+    emit(
+      state.copyWith(
+        status: user == null
+            ? AuthStatus.unauthenticated
+            : AuthStatus.authenticated,
+        user: user,
+      ),
+    );
   }
+
+  // ---------------------------------------------------------------------------
+  // Sign in
+  // ---------------------------------------------------------------------------
 
   Future<void> _onSignInRequested(
     AuthSignInRequested event,
     Emitter<AuthState> emit,
   ) async {
-    emit(const AuthState.loading());
+    emit(
+      state.copyWith(
+        operation: AuthOperation.signingIn,
+        errorMessage: null,
+        successMessage: null,
+      ),
+    );
 
     try {
-      await _signIn(
-        email: event.email.trim(),
-        password: event.password,
+      await _signIn(email: event.email.trim(), password: event.password);
+
+      final user = _getCurrentUser();
+
+      emit(
+        state.copyWith(
+          status: user == null
+              ? AuthStatus.unauthenticated
+              : AuthStatus.authenticated,
+          user: user,
+          operation: AuthOperation.idle,
+        ),
       );
     } catch (error, stackTrace) {
       addError(error, stackTrace);
 
-      emit(AuthState.failure(message: _mapError(error)));
+      emit(
+        state.copyWith(
+          operation: AuthOperation.idle,
+          errorMessage: _mapError(error),
+        ),
+      );
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Sign up
+  // ---------------------------------------------------------------------------
 
   Future<void> _onSignUpRequested(
     AuthSignUpRequested event,
     Emitter<AuthState> emit,
   ) async {
-    emit(const AuthState.loading());
+    emit(
+      state.copyWith(
+        operation: AuthOperation.signingUp,
+        errorMessage: null,
+        successMessage: null,
+      ),
+    );
 
     try {
-      final user = await _signUp(
-        email: event.email.trim(),
-        password: event.password,
-      );
+      await _signUp(email: event.email.trim(), password: event.password);
+
+      final user = _getCurrentUser();
 
       if (user == null) {
         emit(
-          const AuthState.unauthenticated(
-            message: 'Please check your email to confirm your account.',
+          state.copyWith(
+            status: AuthStatus.unauthenticated,
+            user: null,
+            operation: AuthOperation.idle,
+            successMessage: 'Please check your email to confirm your account.',
+          ),
+        );
+      } else {
+        emit(
+          state.copyWith(
+            status: AuthStatus.authenticated,
+            user: user,
+            operation: AuthOperation.idle,
           ),
         );
       }
     } catch (error, stackTrace) {
       addError(error, stackTrace);
 
-      emit(AuthState.failure(message: _mapError(error)));
+      emit(
+        state.copyWith(
+          operation: AuthOperation.idle,
+          errorMessage: _mapError(error),
+        ),
+      );
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Sign out
+  // ---------------------------------------------------------------------------
 
   Future<void> _onSignOutRequested(
     AuthSignOutRequested event,
     Emitter<AuthState> emit,
   ) async {
-    emit(const AuthState.loading());
+    emit(
+      state.copyWith(
+        operation: AuthOperation.signingOut,
+        errorMessage: null,
+        successMessage: null,
+      ),
+    );
 
     try {
       await _signOut();
+
+      emit(
+        state.copyWith(
+          status: AuthStatus.unauthenticated,
+          user: null,
+          operation: AuthOperation.idle,
+        ),
+      );
     } catch (error, stackTrace) {
       addError(error, stackTrace);
 
-      emit(AuthState.failure(message: _mapError(error)));
+      emit(
+        state.copyWith(
+          operation: AuthOperation.idle,
+          errorMessage: _mapError(error),
+        ),
+      );
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Password reset
+  // ---------------------------------------------------------------------------
 
   Future<void> _onPasswordResetRequested(
     AuthPasswordResetRequested event,
     Emitter<AuthState> emit,
   ) async {
-    emit(const AuthState.loading());
+    emit(
+      state.copyWith(
+        operation: AuthOperation.resettingPassword,
+        errorMessage: null,
+        successMessage: null,
+      ),
+    );
 
     try {
       await _resetPassword(email: event.email.trim());
 
-      emit(const AuthState.passwordResetSent());
+      emit(
+        state.copyWith(
+          operation: AuthOperation.idle,
+          successMessage: 'Password reset email sent successfully.',
+        ),
+      );
     } catch (error, stackTrace) {
       addError(error, stackTrace);
 
-      emit(AuthState.failure(message: _mapError(error)));
+      emit(
+        state.copyWith(
+          operation: AuthOperation.idle,
+          errorMessage: _mapError(error),
+        ),
+      );
     }
   }
+
+  // ---------------------------------------------------------------------------
+  // Error handling
+  // ---------------------------------------------------------------------------
 
   String _mapError(Object error) {
     return 'Something went wrong. Please try again.';

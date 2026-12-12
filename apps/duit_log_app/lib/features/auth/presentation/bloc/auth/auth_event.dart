@@ -2,9 +2,8 @@ part of 'auth_bloc.dart';
 
 @freezed
 sealed class AuthEvent with _$AuthEvent {
-  const factory AuthEvent.statusChanged({
-    required AuthUser? user,
-  }) = AuthStatusChanged;
+  const factory AuthEvent.statusChanged({required AuthUser? user}) =
+      AuthStatusChanged;
 
   const factory AuthEvent.signInRequested({
     required String email,
@@ -18,7 +17,6 @@ sealed class AuthEvent with _$AuthEvent {
 
   const factory AuthEvent.signOutRequested() = AuthSignOutRequested;
 
-  const factory AuthEvent.passwordResetRequested({
-    required String email,
-  }) = AuthPasswordResetRequested;
+  const factory AuthEvent.passwordResetRequested({required String email}) =
+      AuthPasswordResetRequested;
 }

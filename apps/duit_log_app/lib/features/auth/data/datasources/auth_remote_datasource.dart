@@ -1,4 +1,3 @@
-
 import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 
 import '../../index.dart';
@@ -62,9 +61,7 @@ class AuthRemoteDataSource {
     await _client.auth.signOut();
   }
 
-  Future<void> resetPassword({
-    required String email,
-  }) async {
+  Future<void> resetPassword({required String email}) async {
     await _client.auth.resetPasswordForEmail(email);
   }
 }
