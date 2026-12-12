@@ -1,7 +1,9 @@
 import 'package:core/router/index.dart';
 import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 
+import '../app/index.dart';
 import '../config/index.dart';
 import '../features/index.dart';
 
@@ -71,4 +73,12 @@ Future<void> setupDependencies() async {
       },
     );
   });
+
+  // GoRouter
+  getIt.registerLazySingleton<GoRouter>(
+    () => AppRouter.create(
+      authNotifier: getIt<AuthRouterNotifier<AuthState>>(),
+    ),
+    dispose: (router) => router.dispose(),
+  );
 }

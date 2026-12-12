@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../bootstrap/index.dart';
 import 'index.dart';
 
 class DuitLogApp extends StatelessWidget {
@@ -13,7 +15,7 @@ class DuitLogApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      routerConfig: AppRouter.router,
+      routerConfig: getIt<GoRouter>(),
     );
   }
 }
