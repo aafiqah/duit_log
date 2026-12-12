@@ -55,9 +55,7 @@ abstract final class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.register,
-          builder: (context, state) => const _PlaceholderPage(
-            title: 'Register',
-          ),
+          builder: (context, state) => const SignUpPage()
         ),
         GoRoute(
           path: AppRoutes.forgotPassword,
