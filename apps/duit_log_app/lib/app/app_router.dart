@@ -51,9 +51,7 @@ abstract final class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.login,
-          builder: (context, state) => const _PlaceholderPage(
-            title: 'Login',
-          ),
+          builder: (context, state) => const SignInPage(),
         ),
         GoRoute(
           path: AppRoutes.register,
