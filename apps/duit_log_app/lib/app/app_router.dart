@@ -59,9 +59,7 @@ abstract final class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.forgotPassword,
-          builder: (context, state) => const _PlaceholderPage(
-            title: 'Forgot Password',
-          ),
+          builder: (context, state) => const ForgotPasswordPage(),
         ),
         GoRoute(
           path: AppRoutes.home,
@@ -81,23 +79,6 @@ abstract final class AppRouter {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({
-    required this.title,
-  });
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(title),
       ),
     );
   }
