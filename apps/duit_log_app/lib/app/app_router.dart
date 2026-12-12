@@ -74,6 +74,20 @@ abstract final class AppRouter {
           builder: (context, state) => const HomePage(),
         ),
       ],
+      errorBuilder: (context, state) => Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.error_outline, size: 48),
+              const SizedBox(height: 16),
+              const Text('Page not found'),
+              const SizedBox(height: 8),
+              Text(state.error?.toString() ?? 'The requested page could not be found.'),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
