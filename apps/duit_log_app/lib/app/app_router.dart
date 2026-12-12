@@ -47,9 +47,7 @@ abstract final class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutes.splash,
-          builder: (context, state) => const _PlaceholderPage(
-            title: 'Loading...',
-          ),
+          builder: (context, state) => const SplashPage(),
         ),
         GoRoute(
           path: AppRoutes.login,
