@@ -27,3 +27,6 @@ melos:
 
     codegen:duit_log_app:
       run: melos exec --scope=duit_log_app -- dart run build_runner build --delete-conflicting-outputs
+
+    test:app_router_test:
+      run: melos exec --scope=duit_log_app -- flutter test test/app/app_router_test.dart
