@@ -16,6 +16,7 @@ dependencies:
     sdk: flutter
   flutter_bloc: ^9.0.0
   flutter_dotenv: ^6.0.2
+  flutter_native_splash: ^2.4.8
   freezed_annotation: ^3.1.0
   get_it: ^9.3.0
   go_router: ^18.2.0
@@ -25,12 +26,37 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_gen_runner: ^5.15.1
+  flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   build_runner: ^2.16.1
   freezed: ^4.0.1
 
 flutter:
   uses-material-design: true
+  generate: true
 
   assets:
     - .env
+    - assets/images/
+    - assets/icons/
+  
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_logo.png"
+  web:
+    generate: true
+    image_path: "assets/images/app_logo.png"
+
+flutter_native_splash:
+  color: "#FFFFFF"        # Light mode background color
+  color_dark: "#1A1A1A"   # Dark mode background color
+  image: assets/images/app_logo.png         # Light mode center logo
+  image_dark: assets/images/app_logo.png    # Dark mode center logo (can change if needed)
+  android: true
+  ios: true
+  # Safe area padding so image is centered better
+  ios_content_mode: center
+  android_gravity: center
+  web: false

@@ -14,8 +14,15 @@ workspace:
 dev_dependencies:
   melos: ^8.6.0
 
+dependency_overrides:
+  cli_util: ^0.6.0
+
 melos:
   scripts:
+    # Workspace
+    bootstrap:
+      run: melos bootstrap
+
     analyze:
       run: melos exec -- flutter analyze
 
@@ -25,8 +32,20 @@ melos:
     test:
       run: melos exec -- flutter test
 
+    # Code generation
     codegen:duit_log_app:
       run: melos exec --scope=duit_log_app -- dart run build_runner build --delete-conflicting-outputs
 
+    # Testing
     test:app_router_test:
       run: melos exec --scope=duit_log_app -- flutter test test/app/app_router_test.dart
+
+    # App assets
+    launch:icons:
+      run: melos exec --scope=duit_log_app -- dart run flutter_launcher_icons
+
+    native:splash:
+      run: melos exec --scope=duit_log_app -- dart run flutter_native_splash:create
+
+    generate:assets:
+      run: melos run launch:icons && melos run native:splash
