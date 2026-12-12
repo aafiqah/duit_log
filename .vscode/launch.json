@@ -1,0 +1,33 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "DuitLog (Debug)",
+            "cwd": "${workspaceFolder}/apps/duit_log_app",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "DuitLog (Profile)",
+            "cwd": "${workspaceFolder}/apps/duit_log_app",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "DuitLog (Release)",
+            "cwd": "${workspaceFolder}/apps/duit_log_app",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "DuitLog (Chrome)",
+            "cwd": "${workspaceFolder}/apps/duit_log_app",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "chrome"
+        }
+    ]
+}
