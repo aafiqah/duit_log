@@ -20,17 +20,11 @@ dependency_overrides:
 melos:
   scripts:
     # Workspace
-    bootstrap:
-      run: melos bootstrap
-
     analyze:
       run: melos exec -- flutter analyze
 
     format:
       run: dart format .
-
-    test:
-      run: melos exec -- flutter test
 
     # Code generation
     codegen:duit_log_app:
@@ -49,3 +43,22 @@ melos:
 
     generate:assets:
       run: melos run launch:icons && melos run native:splash
+
+    # iOS CocoaPods
+    pods:duit_log_app:
+      description: Install iOS CocoaPods dependencies
+      run: |
+        cd apps/duit_log_app/ios
+        flutter precache --ios
+        pod install --repo-update
+
+    fix:ios:duit_log_app:
+      description: Deep clean iOS and reinstall CocoaPods dependencies
+      run: |
+        melos clean
+        melos bootstrap
+        cd apps/duit_log_app/ios
+        rm -rf Pods
+        rm -rf ~/Library/Developer/Xcode/DerivedData/*
+        flutter precache --ios
+        pod install --repo-update
