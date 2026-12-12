@@ -1,7 +1,6 @@
 name: duit_log_workspace
-description: "A new Flutter project."
+description: Root Flutter application
 publish_to: 'none' 
-
 version: 1.0.0+1
 
 environment:
@@ -9,6 +8,20 @@ environment:
 
 workspace:
   - apps/duit_log_app
+  - packages/core
+  - packages/design_system
+  - packages/finance
 
 dev_dependencies:
   melos: ^8.6.0
+
+melos:
+  scripts:
+    analyze:
+      run: melos exec -- flutter analyze
+
+    format:
+      run: dart format .
+
+    test:
+      run: melos exec -- "flutter test"

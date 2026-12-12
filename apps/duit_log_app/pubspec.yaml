@@ -1,8 +1,6 @@
-
 name: duit_log_app
-description: E-Wallet tracker application.
+description: Main Flutter application
 publish_to: none
-
 version: 1.0.0+1
 
 environment:
@@ -11,18 +9,19 @@ environment:
 resolution: workspace
 
 dependencies:
+  core: ^0.0.1
+  design_system: ^0.0.1
+  equatable: ^2.0.0
+  finance: ^0.0.1
   flutter:
     sdk: flutter
-
-  supabase_flutter: ^2.0.0
   flutter_bloc: ^9.0.0
-  equatable: ^2.0.0
   shared_preferences: ^2.0.0
+  supabase_flutter: ^2.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
   flutter_lints: ^6.0.0
 
 flutter:
