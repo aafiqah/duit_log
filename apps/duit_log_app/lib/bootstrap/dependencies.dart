@@ -14,53 +14,31 @@ Future<void> setupDependencies() async {
     publishableKey: Env.supabaseAnonKey,
   );
 
-  getIt.registerLazySingleton<SupabaseClient>(
-    () => Supabase.instance.client,
-  );
+  getIt.registerLazySingleton<SupabaseClient>(() => Supabase.instance.client);
 
   // Authentication Data
   getIt.registerLazySingleton<AuthRemoteDataSource>(
-    () => AuthRemoteDataSource(
-      getIt<SupabaseClient>(),
-    ),
+    () => AuthRemoteDataSource(getIt<SupabaseClient>()),
   );
 
   // Authentication Repository
   getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(
-      getIt<AuthRemoteDataSource>(),
-    ),
+    () => AuthRepositoryImpl(getIt<AuthRemoteDataSource>()),
   );
 
   // Authentication Use Cases
   getIt.registerLazySingleton<GetCurrentUser>(
-    () => GetCurrentUser(
-      getIt<AuthRepository>(),
-    ),
+    () => GetCurrentUser(getIt<AuthRepository>()),
   );
 
-  getIt.registerLazySingleton<SignIn>(
-    () => SignIn(
-      getIt<AuthRepository>(),
-    ),
-  );
+  getIt.registerLazySingleton<SignIn>(() => SignIn(getIt<AuthRepository>()));
 
-  getIt.registerLazySingleton<SignUp>(
-    () => SignUp(
-      getIt<AuthRepository>(),
-    ),
-  );
+  getIt.registerLazySingleton<SignUp>(() => SignUp(getIt<AuthRepository>()));
 
-  getIt.registerLazySingleton<SignOut>(
-    () => SignOut(
-      getIt<AuthRepository>(),
-    ),
-  );
+  getIt.registerLazySingleton<SignOut>(() => SignOut(getIt<AuthRepository>()));
 
   getIt.registerLazySingleton<ResetPassword>(
-    () => ResetPassword(
-      getIt<AuthRepository>(),
-    ),
+    () => ResetPassword(getIt<AuthRepository>()),
   );
 
   // Authentication BLoC
@@ -76,25 +54,21 @@ Future<void> setupDependencies() async {
   );
 
   // Authentication Router Notifier
-  getIt.registerLazySingleton<AuthRouterNotifier<AuthState>>(
-    () {
-      final authBloc = getIt<AuthBloc>();
+  getIt.registerLazySingleton<AuthRouterNotifier<AuthState>>(() {
+    final authBloc = getIt<AuthBloc>();
 
-      return AuthRouterNotifier<AuthState>(
-        stateChanges: authBloc.stream,
-        initialState: authBloc.state,
-        resolveStatus: (state) {
-          return switch (state.status) {
-            AuthStatus.authenticated =>
-              AuthRouterStatus.authenticated,
+    return AuthRouterNotifier<AuthState>(
+      stateChanges: authBloc.stream,
+      initialState: authBloc.state,
+      resolveStatus: (state) {
+        return switch (state.status) {
+          AuthStatus.authenticated => AuthRouterStatus.authenticated,
 
-            AuthStatus.unauthenticated =>
-              AuthRouterStatus.unauthenticated,
+          AuthStatus.unauthenticated => AuthRouterStatus.unauthenticated,
 
-            AuthStatus.unknown => null,
-          };
-        },
-      );
-    },
-  );
+          AuthStatus.unknown => null,
+        };
+      },
+    );
+  });
 }
