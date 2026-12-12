@@ -1,7 +1,6 @@
 name: duit_log_workspace
 description: Root Flutter application
-publish_to: 'none' 
-version: 1.0.0+1
+publish_to: none
 
 environment:
   sdk: ">=3.13.5 <4.0.0"
@@ -24,4 +23,7 @@ melos:
       run: dart format .
 
     test:
-      run: melos exec -- "flutter test"
+      run: melos exec -- flutter test
+
+    codegen:duit_log_app:
+      run: melos exec --scope=duit_log_app -- dart run build_runner build --delete-conflicting-outputs

@@ -1,14 +1,11 @@
-import 'package:equatable/equatable.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-class AuthUser extends Equatable {
-  const AuthUser({
-    required this.id,
-    required this.email,
-  });
+part 'auth_user.freezed.dart';
 
-  final String id;
-  final String email;
-
-  @override
-  List<Object?> get props => [id, email];
+@freezed
+abstract class AuthUser with _$AuthUser {
+  const factory AuthUser({
+    required String id,
+    required String email,
+  }) = _AuthUser;
 }

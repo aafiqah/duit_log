@@ -26,4 +26,37 @@ Future<void> setupDependencies() async {
       getIt<AuthRemoteDataSource>(),
     ),
   );
+
+  // Authentication use cases
+  getIt.registerLazySingleton(
+    () => GetCurrentUser(getIt<AuthRepository>()),
+  );
+
+  getIt.registerLazySingleton(
+    () => SignIn(getIt<AuthRepository>()),
+  );
+
+  getIt.registerLazySingleton(
+    () => SignUp(getIt<AuthRepository>()),
+  );
+
+  getIt.registerLazySingleton(
+    () => SignOut(getIt<AuthRepository>()),
+  );
+
+  getIt.registerLazySingleton(
+    () => ResetPassword(getIt<AuthRepository>()),
+  );
+
+  // Authentication BLoC
+  getIt.registerFactory(
+    () => AuthBloc(
+      getCurrentUser: getIt<GetCurrentUser>(),
+      signIn: getIt<SignIn>(),
+      signUp: getIt<SignUp>(),
+      signOut: getIt<SignOut>(),
+      resetPassword: getIt<ResetPassword>(),
+      authStateChanges: getIt<AuthRepository>().authStateChanges,
+    ),
+  );
 }

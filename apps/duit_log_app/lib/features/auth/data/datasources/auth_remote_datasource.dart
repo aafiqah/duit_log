@@ -8,7 +8,7 @@ class AuthRemoteDataSource {
 
   final supabase.SupabaseClient _client;
 
-  AuthUserModel? get currentUser {
+  AuthUser? get currentUser {
     final user = _client.auth.currentUser;
 
     if (user == null) return null;
@@ -16,7 +16,7 @@ class AuthRemoteDataSource {
     return AuthUserModel.fromSupabaseUser(user);
   }
 
-  Stream<AuthUserModel?> get authStateChanges {
+  Stream<AuthUser?> get authStateChanges {
     return _client.auth.onAuthStateChange.map((data) {
       final user = data.session?.user;
 
@@ -26,7 +26,7 @@ class AuthRemoteDataSource {
     });
   }
 
-  Future<AuthUserModel?> signIn({
+  Future<AuthUser?> signIn({
     required String email,
     required String password,
   }) async {
@@ -42,7 +42,7 @@ class AuthRemoteDataSource {
     return AuthUserModel.fromSupabaseUser(user);
   }
 
-  Future<AuthUserModel?> signUp({
+  Future<AuthUser?> signUp({
     required String email,
     required String password,
   }) async {
