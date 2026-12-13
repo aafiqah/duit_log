@@ -16,10 +16,13 @@ dependencies:
     sdk: flutter
   flutter_bloc: ^9.0.0
   flutter_dotenv: ^6.0.2
+  flutter_localizations:
+    sdk: flutter
   flutter_native_splash: ^2.4.8
   freezed_annotation: ^3.1.0
   get_it: ^9.3.0
   go_router: ^18.2.0
+  intl: any
   shared_preferences: ^2.0.0
   supabase_flutter: ^2.0.0
 
@@ -40,6 +43,13 @@ flutter:
     - .env
     - assets/images/
     - assets/icons/
+
+l10n:
+  arb-dir: lib/l10n
+  template-arb-file: app_ms.arb
+  output-localization-file: app_localizations.dart
+  output-class: AppLocalizations
+  synthetic-package: false
   
 flutter_launcher_icons:
   android: true

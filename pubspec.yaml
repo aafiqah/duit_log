@@ -17,6 +17,7 @@ dev_dependencies:
 dependency_overrides:
   cli_util: ^0.6.0
 
+
 melos:
   scripts:
     # Workspace
@@ -26,9 +27,25 @@ melos:
     format:
       run: dart format .
 
+    clean:
+      description: Clean all workspace packages
+      run: melos exec --concurrency=1 -- flutter clean
+
+    get:
+      description: Resolve dependencies for all workspace packages
+      run: melos exec --concurrency=1 -- flutter pub get
+
+    setup:
+      description: Complete workspace setup
+      run: melos run clean && melos run get && melos run gen:l10n && melos run codegen:duit_log_app
+
     # Code generation
     codegen:duit_log_app:
       run: melos exec --scope=duit_log_app -- dart run build_runner build --delete-conflicting-outputs
+    
+    gen:l10n:
+      description: Generate application localizations
+      run: melos exec --scope=duit_log_app -- flutter gen-l10n
 
     # Testing
     test:app_router_test:
