@@ -18,8 +18,16 @@ class $AssetsImagesGen {
   AssetGenImage get appLogo =>
       const AssetGenImage('assets/images/app_logo.png');
 
+  /// File path: assets/images/en-languange.png
+  AssetGenImage get enLanguange =>
+      const AssetGenImage('assets/images/en-languange.png');
+
+  /// File path: assets/images/ms-languange.png
+  AssetGenImage get msLanguange =>
+      const AssetGenImage('assets/images/ms-languange.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [appLogo];
+  List<AssetGenImage> get values => [appLogo, enLanguange, msLanguange];
 }
 
 abstract final class Assets {

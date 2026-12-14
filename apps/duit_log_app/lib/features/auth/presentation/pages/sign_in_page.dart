@@ -1,8 +1,12 @@
+import 'package:design_system/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../gen/assets.gen.dart';
+import '../../../../l10n/index.dart';
 import '../../index.dart';
+import '../cubit/index.dart';
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -15,12 +19,7 @@ class _LoginPageState extends State<SignInPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-
   bool _isPasswordVisible = false;
-
-  static const _backgroundColor = Color(0xFFFAF8FC);
-  static const _primaryColor = Color(0xFF7C3AED);
-  static const _navyColor = Color(0xFF172554);
 
   @override
   void dispose() {
@@ -42,10 +41,16 @@ class _LoginPageState extends State<SignInPage> {
     );
   }
 
-  void _showComingSoon(String feature) {
+  void _showComingSoon(String feature, SwitchLanguageState switchLanguageState) {
+    final isEnglish = switchLanguageState.locale.languageCode == 'en';
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$feature authentication is coming soon.'),
+        content: Text(
+          isEnglish 
+          ? '$feature authentication is coming soon.' 
+          : 'Pengesahan $feature akan datang tidak lama lagi.'
+        ),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -54,6 +59,7 @@ class _LoginPageState extends State<SignInPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final local = AppLocalizations.of(context)!;
 
     return BlocConsumer<AuthBloc, AuthState>(
       listenWhen: (previous, current) =>
@@ -77,7 +83,7 @@ class _LoginPageState extends State<SignInPage> {
         final isLoading = state.operation == AuthOperation.signingIn;
 
         return Scaffold(
-          backgroundColor: _backgroundColor,
+          backgroundColor: theme.colorScheme.surface,
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -93,32 +99,29 @@ class _LoginPageState extends State<SignInPage> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const SizedBox(height: 40),
-
-                                _buildBrand(),
-
-                                const SizedBox(height: 48),
-
-                                _buildWelcomeHeader(theme),
-
-                                const SizedBox(height: 56),
-
-                                _buildLoginForm(
-                                  theme: theme,
-                                  isLoading: isLoading,
-                                ),
-                              ],
+                            BlocBuilder<SwitchLanguageCubit, SwitchLanguageState>(
+                              builder: (context, switchLanguageState) {
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  spacing: 16,
+                                  children: [
+                                    __buildLanguage(switchLanguageState),
+                                    _buildBrand(theme, local),
+                                    _buildWelcomeHeader(theme, local),
+                                    _buildLoginForm(
+                                      theme: theme,
+                                      isLoading: isLoading,
+                                      local: local,
+                                      switchLanguageState: switchLanguageState,
+                                    ),
+                                  ],
+                                );
+                              },
                             ),
-
                             Padding(
-                              padding: const EdgeInsets.only(
-                                top: 48,
-                                bottom: 24,
-                              ),
-                              child: _buildSignUpFooter(theme),
+                              padding: const EdgeInsets.only(top: 15),
+                              child: _buildSignUpFooter(theme, local),
                             ),
                           ],
                         ),
@@ -135,23 +138,43 @@ class _LoginPageState extends State<SignInPage> {
   }
 
   // ---------------------------------------------------------------------------
+  // Switch Language
+  // ---------------------------------------------------------------------------
+  Widget __buildLanguage(SwitchLanguageState switchLanguageState) {
+    final isEnglish = switchLanguageState.locale.languageCode == 'en';
+
+    return Align(
+      alignment: Alignment.centerRight,
+      child: SwitchLanguagePills(
+        isSelected: [isEnglish, !isEnglish],
+        onPressed: (index) {
+          final locale = index == 0 ? const Locale('en') : const Locale('ms');
+          context.read<SwitchLanguageCubit>().switchLanguage(locale);
+        },
+        children: [
+          Assets.images.enLanguange.image(width: 27, height: 13),
+          Assets.images.msLanguange.image(width: 27, height: 13),
+        ],
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
   // Brand
   // ---------------------------------------------------------------------------
-
-  Widget _buildBrand() {
+  Widget _buildBrand(ThemeData theme, AppLocalizations local) {
     return Row(
       children: [
         Container(
           width: 64,
           height: 64,
           decoration: BoxDecoration(
-            color: _navyColor,
+            color: theme.colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(20),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
-            child: Image.asset(
-              'assets/images/app_logo.png',
+            child: Assets.images.appLogo.image(
               fit: BoxFit.contain,
               errorBuilder: (context, error, stackTrace) {
                 return const Icon(
@@ -164,10 +187,10 @@ class _LoginPageState extends State<SignInPage> {
           ),
         ),
         const SizedBox(width: 16),
-        const Text(
-          'Duit Log',
+        Text(
+          local.appTitle,
           style: TextStyle(
-            color: _navyColor,
+            color: theme.colorScheme.primaryContainer,
             fontSize: 28,
             fontWeight: FontWeight.bold,
             letterSpacing: -0.8,
@@ -180,26 +203,23 @@ class _LoginPageState extends State<SignInPage> {
   // ---------------------------------------------------------------------------
   // Welcome header
   // ---------------------------------------------------------------------------
-
-  Widget _buildWelcomeHeader(ThemeData theme) {
+  Widget _buildWelcomeHeader(ThemeData theme, AppLocalizations local) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Welcome Back',
+          local.signInWelcomeBack,
           style: theme.textTheme.headlineMedium?.copyWith(
-            fontSize: 38,
+            fontSize: 30,
             fontWeight: FontWeight.w600,
             letterSpacing: -1.2,
-            color: const Color(0xFF19191F),
           ),
         ),
         const SizedBox(height: 12),
         Text(
-          'Sign in to manage your finances',
+          local.signInSignintomanagefinances,
           style: theme.textTheme.titleMedium?.copyWith(
-            fontSize: 18,
-            color: Colors.black54,
+            fontSize: 15,
           ),
         ),
       ],
@@ -209,17 +229,18 @@ class _LoginPageState extends State<SignInPage> {
   // ---------------------------------------------------------------------------
   // Login form
   // ---------------------------------------------------------------------------
-
   Widget _buildLoginForm({
     required ThemeData theme,
     required bool isLoading,
+    required AppLocalizations local,
+    required SwitchLanguageState switchLanguageState,
   }) {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE5E5E5)),
+        border: Border.all(color: theme.colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -234,30 +255,23 @@ class _LoginPageState extends State<SignInPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildFieldLabel('Email Address'),
-              const SizedBox(height: 12),
-
-              TextFormField(
+              InputHelper(
+                label: local.signInEmailAddress,
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
-                autocorrect: false,
-                decoration: _inputDecoration(
-                  hintText: 'name@example.com',
-                  prefixIcon: Icons.mail_outline_rounded,
-                ),
-                validator: (value) {
+                hintText: local.signInExampleEmailAddress,
+                prefixIcon: Icons.mail_outline_rounded,
+                validator:(value) {
                   final email = value?.trim() ?? '';
 
                   if (email.isEmpty) {
-                    return 'Please enter your email address.';
+                    return local.signInEnteryouremailaddress;
                   }
 
-                  if (!RegExp(
-                    r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                  ).hasMatch(email)) {
-                    return 'Please enter a valid email address.';
+                  if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+                    return local.signInEntervalidemailaddress;
                   }
 
                   return null;
@@ -266,34 +280,30 @@ class _LoginPageState extends State<SignInPage> {
 
               const SizedBox(height: 28),
 
-              _buildFieldLabel('Password'),
-              const SizedBox(height: 12),
-
-              TextFormField(
+              InputHelper(
+                label: local.signInPassword,
                 controller: _passwordController,
                 obscureText: !_isPasswordVisible,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.password],
                 onFieldSubmitted: (_) => isLoading ? null : _signIn(),
-                decoration: _inputDecoration(
-                  hintText: 'Enter your password',
-                  prefixIcon: Icons.lock_outline_rounded,
-                  suffixIcon: IconButton(
-                    onPressed: () {
-                      setState(() {
-                        _isPasswordVisible = !_isPasswordVisible;
-                      });
-                    },
-                    icon: Icon(
-                      _isPasswordVisible
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
-                    ),
+                hintText: local.signInEnteryourpassword,
+                prefixIcon: Icons.lock_outline_rounded,
+                suffixIcon: IconButton(
+                  onPressed: () {
+                    setState(() {
+                      _isPasswordVisible = !_isPasswordVisible;
+                    });
+                  },
+                  icon: Icon(
+                    _isPasswordVisible
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
                   ),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your password.';
+                    return local.signInPleaseenteryourpassword;
                   }
 
                   return null;
@@ -307,33 +317,42 @@ class _LoginPageState extends State<SignInPage> {
                 child: TextButton(
                   onPressed: () => context.go('/forgot-password'),
                   style: TextButton.styleFrom(
-                    foregroundColor: _primaryColor,
+                    foregroundColor: theme.colorScheme.secondary,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 4,
                       vertical: 8,
                     ),
                   ),
-                  child: const Text(
-                    'Forgot Password?',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  child:  Text(
+                    '${local.signInForgotPassword} ?',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
 
               const SizedBox(height: 12),
 
-              _buildSignInButton(isLoading),
+              SubmitButton(
+                onPressed: isLoading ? null : _signIn,
+                
+                isLoading: isLoading,
+                children: [
+                  Text(
+                    local.signIn,
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  ),
+                  SizedBox(width: 12),
+                  Icon(Icons.arrow_forward_rounded, size: 24),
+                ]
+              ),
 
               const SizedBox(height: 32),
 
-              _buildDivider(),
+              _buildDivider(theme, local),
 
               const SizedBox(height: 28),
 
-              _buildAlternativeSignInButtons(),
+              _buildAlternativeSignInButtons(theme, local, switchLanguageState),
             ],
           ),
         ),
@@ -342,137 +361,20 @@ class _LoginPageState extends State<SignInPage> {
   }
 
   // ---------------------------------------------------------------------------
-  // Input helpers
-  // ---------------------------------------------------------------------------
-
-  Widget _buildFieldLabel(String label) {
-    return Text(
-      label,
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w500,
-        color: Color(0xFF19191F),
-      ),
-    );
-  }
-
-  InputDecoration _inputDecoration({
-    required String hintText,
-    required IconData prefixIcon,
-    Widget? suffixIcon,
-  }) {
-    return InputDecoration(
-      hintText: hintText,
-      hintStyle: const TextStyle(
-        color: Color(0xFF999999),
-        fontSize: 15,
-      ),
-      prefixIcon: Icon(
-        prefixIcon,
-        color: const Color(0xFF55555B),
-        size: 23,
-      ),
-      suffixIcon: suffixIcon,
-      filled: true,
-      fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 20,
-        vertical: 20,
-      ),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: const BorderSide(color: Color(0xFFD0D0D0)),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: const BorderSide(color: Color(0xFFD0D0D0)),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: const BorderSide(
-          color: _primaryColor,
-          width: 1.5,
-        ),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: const BorderSide(color: Color(0xFFDC2626)),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: const BorderSide(
-          color: Color(0xFFDC2626),
-          width: 1.5,
-        ),
-      ),
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Sign in button
-  // ---------------------------------------------------------------------------
-
-  Widget _buildSignInButton(bool isLoading) {
-    return SizedBox(
-      width: double.infinity,
-      height: 58,
-      child: ElevatedButton(
-        onPressed: isLoading ? null : _signIn,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: _primaryColor,
-          foregroundColor: Colors.white,
-          disabledBackgroundColor: _primaryColor.withValues(alpha: 0.6),
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-        ),
-        child: isLoading
-            ? const SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  color: Colors.white,
-                ),
-              )
-            : const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Sign In',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  SizedBox(width: 12),
-                  Icon(Icons.arrow_forward_rounded, size: 24),
-                ],
-              ),
-      ),
-    );
-  }
-
-  // ---------------------------------------------------------------------------
   // Divider
   // ---------------------------------------------------------------------------
-
-  Widget _buildDivider() {
-    return const Row(
+  Widget _buildDivider(ThemeData theme, AppLocalizations local) {
+    return Row(
       children: [
-        Expanded(child: Divider(color: Color(0xFFD5D5D5))),
+        Expanded(child: Divider(color: theme.colorScheme.outline)),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Text(
-            'Or continue with',
-            style: TextStyle(
-              fontSize: 15,
-              color: Color(0xFF66666B),
-            ),
+            local.signInOrcontinuewith,
+            style: TextStyle(fontSize: 15, color: theme.colorScheme.outlineVariant),
           ),
         ),
-        Expanded(child: Divider(color: Color(0xFFD5D5D5))),
+        Expanded(child: Divider(color: theme.colorScheme.outline)),
       ],
     );
   }
@@ -480,31 +382,33 @@ class _LoginPageState extends State<SignInPage> {
   // ---------------------------------------------------------------------------
   // Alternative sign in
   // ---------------------------------------------------------------------------
-
-  Widget _buildAlternativeSignInButtons() {
+  Widget _buildAlternativeSignInButtons(
+    ThemeData theme,
+    AppLocalizations local,
+    SwitchLanguageState switchLanguageState
+  ) {
     return Row(
       children: [
         Expanded(
-          child: OutlinedButton.icon(
-            onPressed: () => _showComingSoon('Face ID'),
-            icon: const Icon(
-              Icons.fingerprint_rounded,
-              color: _primaryColor,
-              size: 25,
-            ),
-            label: const Text('Face ID'),
-            style: _alternativeButtonStyle(),
+          child: OutlineButton.icon(
+            onPressed: () => _showComingSoon(local.signInfaceId, switchLanguageState),
+            icon:  Icon(
+                Icons.fingerprint_rounded,
+                color: theme.colorScheme.secondary,
+                size: 25,
+              ),
+            label:Text(local.signInfaceId)
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: OutlinedButton(
-            onPressed: () => _showComingSoon('Google'),
-            style: _alternativeButtonStyle(),
-            child: const Row(
+          child: OutlineButton(
+            onPressed: () => _showComingSoon(local.signIngoogle,switchLanguageState),
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
+                const Text(
                   'G',
                   style: TextStyle(
                     fontSize: 23,
@@ -512,9 +416,9 @@ class _LoginPageState extends State<SignInPage> {
                     color: Color(0xFF4285F4),
                   ),
                 ),
-                SizedBox(width: 10),
-                Text('Google'),
-              ],
+                const SizedBox(width: 10),
+                Text(local.signIngoogle),
+              ],  
             ),
           ),
         ),
@@ -522,50 +426,28 @@ class _LoginPageState extends State<SignInPage> {
     );
   }
 
-  ButtonStyle _alternativeButtonStyle() {
-    return OutlinedButton.styleFrom(
-      foregroundColor: const Color(0xFF19191F),
-      side: const BorderSide(color: Color(0xFFD0D0D0)),
-      minimumSize: const Size(0, 58),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
-      textStyle: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w500,
-      ),
-    );
-  }
-
   // ---------------------------------------------------------------------------
   // Sign up footer
   // ---------------------------------------------------------------------------
-
-  Widget _buildSignUpFooter(ThemeData theme) {
+  Widget _buildSignUpFooter(ThemeData theme, AppLocalizations local) {
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 6,
       children: [
         Text(
-          "Don't have an account?",
-          style: theme.textTheme.bodyLarge?.copyWith(
-            color: Colors.black54,
-          ),
+          '${local.signInDonthaveaccount} ?',
+          style: theme.textTheme.bodyLarge,
         ),
         TextButton(
           onPressed: () => context.go('/register'),
           style: TextButton.styleFrom(
-            foregroundColor: _primaryColor,
+            foregroundColor: theme.colorScheme.secondary,
             padding: const EdgeInsets.symmetric(horizontal: 4),
           ),
-          child: const Text(
-            'Sign Up',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
+          child: Text(
+            local.signUp,
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
         ),
       ],

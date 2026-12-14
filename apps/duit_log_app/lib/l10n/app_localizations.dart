@@ -100,6 +100,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Duit Log App'**
   String get appTitle;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @signInfaceId.
+  ///
+  /// In en, this message translates to:
+  /// **'Face ID'**
+  String get signInfaceId;
+
+  /// No description provided for @signIngoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get signIngoogle;
+
+  /// No description provided for @signInWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get signInWelcomeBack;
+
+  /// No description provided for @signInSignintomanagefinances.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to manage your finances'**
+  String get signInSignintomanagefinances;
+
+  /// No description provided for @signInEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get signInEmailAddress;
+
+  /// No description provided for @signInExampleEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get signInExampleEmailAddress;
+
+  /// No description provided for @signInEnteryouremailaddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email address'**
+  String get signInEnteryouremailaddress;
+
+  /// No description provided for @signInEntervalidemailaddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get signInEntervalidemailaddress;
+
+  /// No description provided for @signInPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get signInPassword;
+
+  /// No description provided for @signInEnteryourpassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get signInEnteryourpassword;
+
+  /// No description provided for @signInPleaseenteryourpassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password'**
+  String get signInPleaseenteryourpassword;
+
+  /// No description provided for @signInForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password'**
+  String get signInForgotPassword;
+
+  /// No description provided for @signInOrcontinuewith.
+  ///
+  /// In en, this message translates to:
+  /// **'Or continue with'**
+  String get signInOrcontinuewith;
+
+  /// No description provided for @signInDonthaveaccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account'**
+  String get signInDonthaveaccount;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signUp;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
