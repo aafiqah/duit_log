@@ -1,28 +1,31 @@
+
 import 'package:flutter/material.dart';
 import '../colors/index.dart';
 
 abstract final class DuitLogTypography {
   static const String fontFamily = 'Plus Jakarta Sans';
 
-  static const TextStyle headlineXl = TextStyle(
+  // Display
+  static const TextStyle displaySmall = TextStyle(
     fontFamily: fontFamily,
     fontSize: 40,
     fontWeight: FontWeight.w700,
     height: 48 / 40,
-    letterSpacing: 40 * -0.02, // -0.8
+    letterSpacing: -0.8,
     color: DuitLogColors.onSurface,
   );
 
-  static const TextStyle headlineLg = TextStyle(
+  // Headlines
+  static const TextStyle headlineLarge = TextStyle(
     fontFamily: fontFamily,
     fontSize: 32,
     fontWeight: FontWeight.w600,
     height: 40 / 32,
-    letterSpacing: 32 * -0.01, // -0.32
+    letterSpacing: -0.32,
     color: DuitLogColors.onSurface,
   );
 
-  static const TextStyle headlineMd = TextStyle(
+  static const TextStyle headlineMedium = TextStyle(
     fontFamily: fontFamily,
     fontSize: 24,
     fontWeight: FontWeight.w600,
@@ -30,7 +33,7 @@ abstract final class DuitLogTypography {
     color: DuitLogColors.onSurface,
   );
 
-  static const TextStyle headlineSm = TextStyle(
+  static const TextStyle headlineSmall = TextStyle(
     fontFamily: fontFamily,
     fontSize: 20,
     fontWeight: FontWeight.w600,
@@ -38,7 +41,8 @@ abstract final class DuitLogTypography {
     color: DuitLogColors.onSurface,
   );
 
-  static const TextStyle bodyLg = TextStyle(
+  // Body
+  static const TextStyle bodyLarge = TextStyle(
     fontFamily: fontFamily,
     fontSize: 16,
     fontWeight: FontWeight.w400,
@@ -46,7 +50,7 @@ abstract final class DuitLogTypography {
     color: DuitLogColors.onSurface,
   );
 
-  static const TextStyle bodyMd = TextStyle(
+  static const TextStyle bodyMedium = TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     fontWeight: FontWeight.w400,
@@ -54,7 +58,7 @@ abstract final class DuitLogTypography {
     color: DuitLogColors.onSurface,
   );
 
-  static const TextStyle bodySm = TextStyle(
+  static const TextStyle bodySmall = TextStyle(
     fontFamily: fontFamily,
     fontSize: 12,
     fontWeight: FontWeight.w400,
@@ -62,7 +66,8 @@ abstract final class DuitLogTypography {
     color: DuitLogColors.onSurfaceVariant,
   );
 
-  static const TextStyle labelMd = TextStyle(
+  // Labels
+  static const TextStyle labelLarge = TextStyle(
     fontFamily: fontFamily,
     fontSize: 14,
     fontWeight: FontWeight.w500,
@@ -70,7 +75,7 @@ abstract final class DuitLogTypography {
     color: DuitLogColors.onSurface,
   );
 
-  static const TextStyle labelSm = TextStyle(
+  static const TextStyle labelMedium = TextStyle(
     fontFamily: fontFamily,
     fontSize: 12,
     fontWeight: FontWeight.w500,
@@ -79,14 +84,14 @@ abstract final class DuitLogTypography {
   );
 
   static const TextTheme textTheme = TextTheme(
-    displaySmall: headlineXl,
-    headlineLarge: headlineLg,
-    headlineMedium: headlineMd,
-    headlineSmall: headlineSm,
-    bodyLarge: bodyLg,
-    bodyMedium: bodyMd,
-    bodySmall: bodySm,
-    labelLarge: labelMd,
-    labelMedium: labelSm,
+    displaySmall: displaySmall,
+    headlineLarge: headlineLarge,
+    headlineMedium: headlineMedium,
+    headlineSmall: headlineSmall,
+    bodyLarge: bodyLarge,
+    bodyMedium: bodyMedium,
+    bodySmall: bodySmall,
+    labelLarge: labelLarge,
+    labelMedium: labelMedium,
   );
 }

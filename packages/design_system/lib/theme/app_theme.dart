@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../colors/index.dart';
 import '../typography/index.dart';
@@ -6,8 +7,6 @@ import '../tokens/index.dart';
 abstract final class DuitLogTheme {
   static ThemeData get light => _buildTheme(
         colorScheme: DuitLogColorScheme.light,
-        scaffoldBackgroundColor: DuitLogColors.background,
-        cardColor: DuitLogColors.surfaceContainerLowest,
         cardBorderColor: DuitLogColors.cardBorder,
         chipBackgroundColor: DuitLogColors.secondaryFixed,
         chipTextColor: DuitLogColors.onSecondaryFixed,
@@ -15,8 +14,6 @@ abstract final class DuitLogTheme {
 
   static ThemeData get dark => _buildTheme(
         colorScheme: DuitLogColorScheme.dark,
-        scaffoldBackgroundColor: DuitLogColors.darkBackground,
-        cardColor: DuitLogColors.darkSurfaceContainerLow,
         cardBorderColor: DuitLogColors.darkCardBorder,
         chipBackgroundColor: DuitLogColors.darkSecondaryContainer,
         chipTextColor: DuitLogColors.darkOnSecondaryContainer,
@@ -24,8 +21,6 @@ abstract final class DuitLogTheme {
 
   static ThemeData _buildTheme({
     required ColorScheme colorScheme,
-    required Color scaffoldBackgroundColor,
-    required Color cardColor,
     required Color cardBorderColor,
     required Color chipBackgroundColor,
     required Color chipTextColor,
@@ -38,67 +33,119 @@ abstract final class DuitLogTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: scaffoldBackgroundColor,
+      scaffoldBackgroundColor: colorScheme.surface,
       textTheme: textTheme,
       fontFamily: DuitLogTypography.fontFamily,
+
+      // Card
       cardTheme: CardThemeData(
-        color: cardColor,
+        color: colorScheme.surfaceContainerLowest,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.card,
-          side: BorderSide(color: cardBorderColor, width: 1),
+          side: BorderSide(
+            color: cardBorderColor,
+            width: 1,
+          ),
         ),
       ),
+
+      // Elevated Button
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
-          textStyle: DuitLogTypography.labelMd,
+          textStyle: DuitLogTypography.labelLarge,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.md,
           ),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.button),
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.button,
+          ),
           elevation: 0,
         ),
       ),
+
+      // Outlined Button
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: colorScheme.primary,
-          textStyle: DuitLogTypography.labelMd,
-          side: BorderSide(color: colorScheme.outlineVariant, width: 1),
+          foregroundColor: colorScheme.onSurface,
+          textStyle: DuitLogTypography.labelLarge,
+          side: BorderSide(
+            color: colorScheme.outlineVariant,
+            width: 1,
+          ),
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.md,
           ),
-          shape: RoundedRectangleBorder(borderRadius: AppRadius.button),
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.button,
+          ),
         ),
       ),
+
+      // Input Decoration
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: cardColor,
+        fillColor: colorScheme.surfaceContainerLowest,
+        hintStyle: DuitLogTypography.bodyLarge.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
+        labelStyle: DuitLogTypography.bodyLarge.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
           vertical: AppSpacing.md,
         ),
         border: OutlineInputBorder(
           borderRadius: AppRadius.input,
-          borderSide: BorderSide(color: cardBorderColor, width: 1),
+          borderSide: BorderSide(
+            color: colorScheme.outlineVariant,
+            width: 1,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: AppRadius.input,
-          borderSide: BorderSide(color: cardBorderColor, width: 1),
+          borderSide: BorderSide(
+            color: colorScheme.outlineVariant,
+            width: 1,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: AppRadius.input,
-          borderSide: BorderSide(color: colorScheme.secondary, width: 1.5),
+          borderSide: BorderSide(
+            color: colorScheme.primary,
+            width: 1.5,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: AppRadius.input,
+          borderSide: BorderSide(
+            color: colorScheme.error,
+          ),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: AppRadius.input,
+          borderSide: BorderSide(
+            color: colorScheme.error,
+            width: 1.5,
+          ),
         ),
       ),
+
+      // Chip
       chipTheme: ChipThemeData(
         backgroundColor: chipBackgroundColor,
-        labelStyle: DuitLogTypography.labelSm.copyWith(color: chipTextColor),
-        shape: RoundedRectangleBorder(borderRadius: AppRadius.pill),
+        labelStyle: DuitLogTypography.labelMedium.copyWith(
+          color: chipTextColor,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.pill,
+        ),
         side: BorderSide.none,
       ),
     );
