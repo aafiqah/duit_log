@@ -47,49 +47,38 @@ abstract final class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutes.splash,
-          builder: (context, state) => const _PlaceholderPage(
-            title: 'Loading...',
-          ),
+          builder: (context, state) => const SplashPage(),
         ),
         GoRoute(
           path: AppRoutes.login,
-          builder: (context, state) => const _PlaceholderPage(
-            title: 'Login',
-          ),
+          builder: (context, state) => const SignInPage(),
         ),
         GoRoute(
           path: AppRoutes.register,
-          builder: (context, state) => const _PlaceholderPage(
-            title: 'Register',
-          ),
+          builder: (context, state) => const SignUpPage()
         ),
         GoRoute(
           path: AppRoutes.forgotPassword,
-          builder: (context, state) => const _PlaceholderPage(
-            title: 'Forgot Password',
-          ),
+          builder: (context, state) => const ForgotPasswordPage(),
         ),
         GoRoute(
           path: AppRoutes.home,
           builder: (context, state) => const HomePage(),
         ),
       ],
-    );
-  }
-}
-
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({
-    required this.title,
-  });
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(title),
+      errorBuilder: (context, state) => Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.error_outline, size: 48),
+              const SizedBox(height: 16),
+              const Text('Page not found'),
+              const SizedBox(height: 8),
+              Text(state.error?.toString() ?? 'The requested page could not be found.'),
+            ],
+          ),
+        ),
       ),
     );
   }

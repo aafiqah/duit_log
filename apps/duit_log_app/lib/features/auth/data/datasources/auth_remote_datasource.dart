@@ -42,12 +42,18 @@ class AuthRemoteDataSource {
   }
 
   Future<AuthUser?> signUp({
+    required String fullName,
     required String email,
+    required String phoneNumber,
     required String password,
   }) async {
     final response = await _client.auth.signUp(
       email: email,
       password: password,
+      data: {
+        'full_name': fullName,
+        'phone': phoneNumber,
+      },
     );
 
     final user = response.user;

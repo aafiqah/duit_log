@@ -118,7 +118,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     );
 
     try {
-      await _signUp(email: event.email.trim(), password: event.password);
+      await _signUp(
+        fullName: event.fullName,
+        email: event.email.trim(),
+        phoneNumber: event.phoneNumber,
+        password: event.password,
+      );
 
       final user = _getCurrentUser();
 

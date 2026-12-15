@@ -53,6 +53,7 @@ Future<void> setupDependencies() async {
       resetPassword: getIt<ResetPassword>(),
       authStateChanges: getIt<AuthRepository>().authStateChanges,
     ),
+    dispose: (bloc) => bloc.close(),
   );
 
   // Authentication Router Notifier
@@ -72,7 +73,7 @@ Future<void> setupDependencies() async {
         };
       },
     );
-  });
+  }, dispose: (notifier) => notifier.dispose());
 
   // GoRouter
   getIt.registerLazySingleton<GoRouter>(

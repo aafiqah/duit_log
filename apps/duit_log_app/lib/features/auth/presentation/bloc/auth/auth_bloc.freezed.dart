@@ -129,12 +129,12 @@ return passwordResetRequested(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( AuthUser? user)?  statusChanged,TResult Function( String email,  String password)?  signInRequested,TResult Function( String email,  String password)?  signUpRequested,TResult Function()?  signOutRequested,TResult Function( String email)?  passwordResetRequested,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( AuthUser? user)?  statusChanged,TResult Function( String email,  String password)?  signInRequested,TResult Function( String fullName,  String email,  String phoneNumber,  String password)?  signUpRequested,TResult Function()?  signOutRequested,TResult Function( String email)?  passwordResetRequested,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case AuthStatusChanged() when statusChanged != null:
 return statusChanged(_that.user);case AuthSignInRequested() when signInRequested != null:
 return signInRequested(_that.email,_that.password);case AuthSignUpRequested() when signUpRequested != null:
-return signUpRequested(_that.email,_that.password);case AuthSignOutRequested() when signOutRequested != null:
+return signUpRequested(_that.fullName,_that.email,_that.phoneNumber,_that.password);case AuthSignOutRequested() when signOutRequested != null:
 return signOutRequested();case AuthPasswordResetRequested() when passwordResetRequested != null:
 return passwordResetRequested(_that.email);case _:
   return orElse();
@@ -154,12 +154,12 @@ return passwordResetRequested(_that.email);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( AuthUser? user)  statusChanged,required TResult Function( String email,  String password)  signInRequested,required TResult Function( String email,  String password)  signUpRequested,required TResult Function()  signOutRequested,required TResult Function( String email)  passwordResetRequested,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( AuthUser? user)  statusChanged,required TResult Function( String email,  String password)  signInRequested,required TResult Function( String fullName,  String email,  String phoneNumber,  String password)  signUpRequested,required TResult Function()  signOutRequested,required TResult Function( String email)  passwordResetRequested,}) {final _that = this;
 switch (_that) {
 case AuthStatusChanged():
 return statusChanged(_that.user);case AuthSignInRequested():
 return signInRequested(_that.email,_that.password);case AuthSignUpRequested():
-return signUpRequested(_that.email,_that.password);case AuthSignOutRequested():
+return signUpRequested(_that.fullName,_that.email,_that.phoneNumber,_that.password);case AuthSignOutRequested():
 return signOutRequested();case AuthPasswordResetRequested():
 return passwordResetRequested(_that.email);}
 }
@@ -175,12 +175,12 @@ return passwordResetRequested(_that.email);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( AuthUser? user)?  statusChanged,TResult? Function( String email,  String password)?  signInRequested,TResult? Function( String email,  String password)?  signUpRequested,TResult? Function()?  signOutRequested,TResult? Function( String email)?  passwordResetRequested,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( AuthUser? user)?  statusChanged,TResult? Function( String email,  String password)?  signInRequested,TResult? Function( String fullName,  String email,  String phoneNumber,  String password)?  signUpRequested,TResult? Function()?  signOutRequested,TResult? Function( String email)?  passwordResetRequested,}) {final _that = this;
 switch (_that) {
 case AuthStatusChanged() when statusChanged != null:
 return statusChanged(_that.user);case AuthSignInRequested() when signInRequested != null:
 return signInRequested(_that.email,_that.password);case AuthSignUpRequested() when signUpRequested != null:
-return signUpRequested(_that.email,_that.password);case AuthSignOutRequested() when signOutRequested != null:
+return signUpRequested(_that.fullName,_that.email,_that.phoneNumber,_that.password);case AuthSignOutRequested() when signOutRequested != null:
 return signOutRequested();case AuthPasswordResetRequested() when passwordResetRequested != null:
 return passwordResetRequested(_that.email);case _:
   return null;
@@ -344,10 +344,12 @@ as String,
 
 
 class AuthSignUpRequested implements AuthEvent {
-  const AuthSignUpRequested({required this.email, required this.password});
+  const AuthSignUpRequested({required this.fullName, required this.email, required this.phoneNumber, required this.password});
   
 
+ final  String fullName;
  final  String email;
+ final  String phoneNumber;
  final  String password;
 
 /// Create a copy of AuthEvent
@@ -360,18 +362,18 @@ $AuthSignUpRequestedCopyWith<AuthSignUpRequested> get copyWith => _$AuthSignUpRe
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthSignUpRequested&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthSignUpRequested&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.password, password) || other.password == password));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,email,password);
+    return Object.hash(runtimeType,fullName,email,phoneNumber,password);
 }
 
 @override
 String toString() {
-    return 'AuthEvent.signUpRequested(email: $email, password: $password)';
+    return 'AuthEvent.signUpRequested(fullName: $fullName, email: $email, phoneNumber: $phoneNumber, password: $password)';
 }
 
 
@@ -382,7 +384,7 @@ abstract mixin class $AuthSignUpRequestedCopyWith<$Res> implements $AuthEventCop
   factory $AuthSignUpRequestedCopyWith(AuthSignUpRequested value, $Res Function(AuthSignUpRequested) _then) = _$AuthSignUpRequestedCopyWithImpl;
 @useResult
 $Res call({
- String email, String password
+ String fullName, String email, String phoneNumber, String password
 });
 
 
@@ -399,9 +401,11 @@ class _$AuthSignUpRequestedCopyWithImpl<$Res>
 
 /// Create a copy of AuthEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? email = null,Object? password = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? fullName = null,Object? email = null,Object? phoneNumber = null,Object? password = null,}) {
   return _then(AuthSignUpRequested(
-email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
+as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
 as String,password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,
   ));

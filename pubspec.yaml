@@ -14,16 +14,68 @@ workspace:
 dev_dependencies:
   melos: ^8.6.0
 
+dependency_overrides:
+  cli_util: ^0.6.0
+
+
 melos:
   scripts:
+    # Workspace
     analyze:
       run: melos exec -- flutter analyze
 
     format:
       run: dart format .
 
-    test:
-      run: melos exec -- flutter test
+    clean:
+      description: Clean all workspace packages
+      run: melos exec --concurrency=1 -- flutter clean
 
+    get:
+      description: Resolve dependencies for all workspace packages
+      run: melos exec --concurrency=1 -- flutter pub get
+
+    setup:
+      description: Complete workspace setup
+      run: melos run clean && melos run get && melos run gen:l10n && melos run codegen:duit_log_app
+
+    # Code generation
     codegen:duit_log_app:
       run: melos exec --scope=duit_log_app -- dart run build_runner build --delete-conflicting-outputs
+    
+    gen:l10n:
+      description: Generate application localizations
+      run: melos exec --scope=duit_log_app -- flutter gen-l10n
+
+    # Testing
+    test:app_router_test:
+      run: melos exec --scope=duit_log_app -- flutter test test/app/app_router_test.dart
+
+    # App assets
+    launch:icons:
+      run: melos exec --scope=duit_log_app -- dart run flutter_launcher_icons
+
+    native:splash:
+      run: melos exec --scope=duit_log_app -- dart run flutter_native_splash:create
+
+    generate:assets:
+      run: melos run launch:icons && melos run native:splash
+
+    # iOS CocoaPods
+    pods:duit_log_app:
+      description: Install iOS CocoaPods dependencies
+      run: |
+        cd apps/duit_log_app/ios
+        flutter precache --ios
+        pod install --repo-update
+
+    fix:ios:duit_log_app:
+      description: Deep clean iOS and reinstall CocoaPods dependencies
+      run: |
+        melos clean
+        melos bootstrap
+        cd apps/duit_log_app/ios
+        rm -rf Pods
+        rm -rf ~/Library/Developer/Xcode/DerivedData/*
+        flutter precache --ios
+        pod install --repo-update

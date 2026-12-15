@@ -11,7 +11,9 @@ sealed class AuthEvent with _$AuthEvent {
   }) = AuthSignInRequested;
 
   const factory AuthEvent.signUpRequested({
+    required String fullName,
     required String email,
+    required String phoneNumber,
     required String password,
   }) = AuthSignUpRequested;
 

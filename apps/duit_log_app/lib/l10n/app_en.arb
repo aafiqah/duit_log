@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "appTitle": "Duit Log App",
+
+  "signIn": "Sign In",
+  "signInfaceId": "Face ID",
+  "signIngoogle": "Google",
+  "signInWelcomeBack": "Welcome Back",
+  "signInSignintomanagefinances": "Sign in to manage your finances",
+  "signInEmailAddress": "Email Address",
+  "signInExampleEmailAddress": "name@example.com",
+  "signInEnteryouremailaddress": "Please enter your email address",
+  "signInEntervalidemailaddress": "Please enter a valid email address",
+  "signInPassword": "Password",
+  "signInEnteryourpassword": "Enter your password",
+  "signInPleaseenteryourpassword": "Please enter your password",
+  "signInForgotPassword": "Forgot Password",
+  "signInOrcontinuewith": "Or continue with",
+  "signInDonthaveaccount": "Don't have an account",
+
+  "signUp": "Sign Up"
+}

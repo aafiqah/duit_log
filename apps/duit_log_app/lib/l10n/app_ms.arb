@@ -1,0 +1,22 @@
+{
+  "@@locale": "ms",
+  "appTitle": "Aplikasi Duit Log",
+
+  "signIn": "Log Masuk",
+  "signInfaceId": "Face ID",
+  "signIngoogle": "Google",
+  "signInWelcomeBack": "Selamat Datang Kembali",
+  "signInSignintomanagefinances": "Log masuk untuk menguruskan kewangan anda",
+  "signInEmailAddress": "Alamat E-mel",
+  "signInExampleEmailAddress": "nama@contoh.com",
+  "signInEnteryouremailaddress": "Sila masukkan alamat e-mel anda",
+  "signInEntervalidemailaddress": "Sila masukkan alamat e-mel yang sah",
+  "signInPassword": "Kata Laluan",
+  "signInEnteryourpassword": "Masukkan kata laluan anda",
+  "signInPleaseenteryourpassword": "Sila masukkan kata laluan anda",
+  "signInForgotPassword": "Lupa Kata Laluan",
+  "signInOrcontinuewith": "Atau teruskan dengan",
+  "signInDonthaveaccount": "Tiada akaun",
+
+  "signUp": "Daftar"
+}
