@@ -1,7 +1,6 @@
-
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../index.dart';
 
@@ -42,24 +41,17 @@ class InputHelper extends StatelessWidget {
 
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(20),
-      borderSide: BorderSide(
-        color: colorScheme.outlineVariant,
-      ),
+      borderSide: BorderSide(color: colorScheme.outlineVariant),
     );
 
     final focusedBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(20),
-      borderSide: BorderSide(
-        color: colorScheme.primary,
-        width: 1.5,
-      ),
+      borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
     );
 
     final errorBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(20),
-      borderSide: BorderSide(
-        color: colorScheme.error,
-      ),
+      borderSide: BorderSide(color: colorScheme.error),
     );
 
     return Column(
@@ -115,10 +107,7 @@ class InputHelper extends StatelessWidget {
             errorBorder: errorBorder,
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(20),
-              borderSide: BorderSide(
-                color: colorScheme.error,
-                width: 1.5,
-              ),
+              borderSide: BorderSide(color: colorScheme.error, width: 1.5),
             ),
           ),
           validator: validator,

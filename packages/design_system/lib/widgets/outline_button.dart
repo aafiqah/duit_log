@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OutlineButton extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -29,7 +28,7 @@ class OutlineButton extends StatelessWidget {
     this.borderRadius = 18,
     this.padding,
     this.expand = false,
-  })  : child = label;
+  }) : child = label;
 
   @override
   Widget build(BuildContext context) {
@@ -43,17 +42,15 @@ class OutlineButton extends StatelessWidget {
         minimumSize: const Size(0, 58),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        textStyle: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+        textStyle: theme.textTheme.bodyLarge?.copyWith(
+          fontWeight: FontWeight.w500,
+        ),
       ),
       child: icon != null
           ? Row(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
-              children: [
-                icon!,
-                const SizedBox(width: 8),
-                child,
-              ],
+              children: [icon!, const SizedBox(width: 8), child],
             )
           : child,
     );

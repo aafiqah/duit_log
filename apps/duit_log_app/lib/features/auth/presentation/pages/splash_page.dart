@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../gen/assets.gen.dart';
 
@@ -58,9 +58,7 @@ class SplashPage extends StatelessWidget {
               SizedBox(
                 width: size.width * 0.6,
                 height: 5,
-                child: LinearProgressIndicator(
-                  color: colorScheme.primary,
-                ),
+                child: LinearProgressIndicator(color: colorScheme.primary),
               ),
 
               const SizedBox(height: 16),

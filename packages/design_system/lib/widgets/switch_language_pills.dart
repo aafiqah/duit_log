@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../index.dart';
 
@@ -37,10 +36,7 @@ class SwitchLanguagePills extends StatelessWidget {
       child: ToggleButtons(
         isSelected: isSelected,
         onPressed: onPressed,
-        constraints: const BoxConstraints(
-          minHeight: 24,
-          minWidth: 40,
-        ),
+        constraints: const BoxConstraints(minHeight: 24, minWidth: 40),
         borderRadius: BorderRadius.circular(9999),
         borderWidth: 0,
         selectedBorderColor: Colors.transparent,

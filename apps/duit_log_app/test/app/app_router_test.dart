@@ -1,10 +1,9 @@
-
 import 'dart:async';
 
 import 'package:core/router/index.dart';
 import 'package:duit_log_app/app/app_router.dart';
 import 'package:duit_log_app/features/index.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -28,11 +27,7 @@ void main() {
 
       router = AppRouter.create(authNotifier: authNotifier);
 
-      await tester.pumpWidget(
-        MaterialApp.router(
-          routerConfig: router,
-        ),
-      );
+      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
 
       await tester.pumpAndSettle();
     }
@@ -43,167 +38,132 @@ void main() {
       await stateController.close();
     }
 
-    testWidgets(
-      'shows Splash when authentication status is unknown',
-      (tester) async {
-        await pumpRouter(
-          tester,
-          initialState: AuthState.initial(),
-        );
+    testWidgets('shows Splash when authentication status is unknown', (
+      tester,
+    ) async {
+      await pumpRouter(tester, initialState: AuthState.initial());
 
-        expect(find.text('Loading...'), findsOneWidget);
+      expect(find.text('Loading...'), findsOneWidget);
 
-        await disposeRouter();
-      },
-    );
+      await disposeRouter();
+    });
 
-    testWidgets(
-      'redirects unauthenticated users to Login',
-      (tester) async {
-        await pumpRouter(
-          tester,
-          initialState: const AuthState(
-            status: AuthStatus.unauthenticated,
-          ),
-        );
+    testWidgets('redirects unauthenticated users to Login', (tester) async {
+      await pumpRouter(
+        tester,
+        initialState: const AuthState(status: AuthStatus.unauthenticated),
+      );
 
-        expect(find.text('Login'), findsOneWidget);
+      expect(find.text('Login'), findsOneWidget);
 
-        await disposeRouter();
-      },
-    );
+      await disposeRouter();
+    });
 
-    testWidgets(
-      'redirects authenticated users to Home',
-      (tester) async {
-        await pumpRouter(
-          tester,
-          initialState: const AuthState(
-            status: AuthStatus.authenticated,
-          ),
-        );
+    testWidgets('redirects authenticated users to Home', (tester) async {
+      await pumpRouter(
+        tester,
+        initialState: const AuthState(status: AuthStatus.authenticated),
+      );
 
-        expect(find.text('Duit Log'), findsOneWidget);
+      expect(find.text('Duit Log'), findsOneWidget);
 
-        await disposeRouter();
-      },
-    );
+      await disposeRouter();
+    });
 
-    testWidgets(
-      'allows unauthenticated users to access Register',
-      (tester) async {
-        await pumpRouter(
-          tester,
-          initialState: const AuthState(
-            status: AuthStatus.unauthenticated,
-          ),
-        );
+    testWidgets('allows unauthenticated users to access Register', (
+      tester,
+    ) async {
+      await pumpRouter(
+        tester,
+        initialState: const AuthState(status: AuthStatus.unauthenticated),
+      );
 
-        router.go('/register');
-        await tester.pumpAndSettle();
+      router.go('/register');
+      await tester.pumpAndSettle();
 
-        expect(find.text('Register'), findsOneWidget);
+      expect(find.text('Register'), findsOneWidget);
 
-        await disposeRouter();
-      },
-    );
+      await disposeRouter();
+    });
 
-    testWidgets(
-      'allows unauthenticated users to access Forgot Password',
-      (tester) async {
-        await pumpRouter(
-          tester,
-          initialState: const AuthState(
-            status: AuthStatus.unauthenticated,
-          ),
-        );
+    testWidgets('allows unauthenticated users to access Forgot Password', (
+      tester,
+    ) async {
+      await pumpRouter(
+        tester,
+        initialState: const AuthState(status: AuthStatus.unauthenticated),
+      );
 
-        router.go('/forgot-password');
-        await tester.pumpAndSettle();
+      router.go('/forgot-password');
+      await tester.pumpAndSettle();
 
-        expect(find.text('Forgot Password'), findsOneWidget);
+      expect(find.text('Forgot Password'), findsOneWidget);
 
-        await disposeRouter();
-      },
-    );
+      await disposeRouter();
+    });
 
-    testWidgets(
-      'redirects authenticated users away from Login',
-      (tester) async {
-        await pumpRouter(
-          tester,
-          initialState: const AuthState(
-            status: AuthStatus.authenticated,
-          ),
-        );
+    testWidgets('redirects authenticated users away from Login', (
+      tester,
+    ) async {
+      await pumpRouter(
+        tester,
+        initialState: const AuthState(status: AuthStatus.authenticated),
+      );
 
-        router.go('/login');
-        await tester.pumpAndSettle();
+      router.go('/login');
+      await tester.pumpAndSettle();
 
-        expect(find.text('Duit Log'), findsOneWidget);
-        expect(find.text('Login'), findsNothing);
+      expect(find.text('Duit Log'), findsOneWidget);
+      expect(find.text('Login'), findsNothing);
 
-        await disposeRouter();
-      },
-    );
+      await disposeRouter();
+    });
 
-    testWidgets(
-      'redirects authenticated users away from Register',
-      (tester) async {
-        await pumpRouter(
-          tester,
-          initialState: const AuthState(
-            status: AuthStatus.authenticated,
-          ),
-        );
+    testWidgets('redirects authenticated users away from Register', (
+      tester,
+    ) async {
+      await pumpRouter(
+        tester,
+        initialState: const AuthState(status: AuthStatus.authenticated),
+      );
 
-        router.go('/register');
-        await tester.pumpAndSettle();
+      router.go('/register');
+      await tester.pumpAndSettle();
 
-        expect(find.text('Duit Log'), findsOneWidget);
-        expect(find.text('Register'), findsNothing);
+      expect(find.text('Duit Log'), findsOneWidget);
+      expect(find.text('Register'), findsNothing);
 
-        await disposeRouter();
-      },
-    );
+      await disposeRouter();
+    });
 
-    testWidgets(
-      'redirects authenticated users away from Forgot Password',
-      (tester) async {
-        await pumpRouter(
-          tester,
-          initialState: const AuthState(
-            status: AuthStatus.authenticated,
-          ),
-        );
+    testWidgets('redirects authenticated users away from Forgot Password', (
+      tester,
+    ) async {
+      await pumpRouter(
+        tester,
+        initialState: const AuthState(status: AuthStatus.authenticated),
+      );
 
-        router.go('/forgot-password');
-        await tester.pumpAndSettle();
+      router.go('/forgot-password');
+      await tester.pumpAndSettle();
 
-        expect(find.text('Duit Log'), findsOneWidget);
-        expect(find.text('Forgot Password'), findsNothing);
+      expect(find.text('Duit Log'), findsOneWidget);
+      expect(find.text('Forgot Password'), findsNothing);
 
-        await disposeRouter();
-      },
-    );
+      await disposeRouter();
+    });
 
     testWidgets(
       'redirects to Home when authentication changes to authenticated',
       (tester) async {
         await pumpRouter(
           tester,
-          initialState: const AuthState(
-            status: AuthStatus.unauthenticated,
-          ),
+          initialState: const AuthState(status: AuthStatus.unauthenticated),
         );
 
         expect(find.text('Login'), findsOneWidget);
 
-        stateController.add(
-          const AuthState(
-            status: AuthStatus.authenticated,
-          ),
-        );
+        stateController.add(const AuthState(status: AuthStatus.authenticated));
 
         await tester.pumpAndSettle();
 
@@ -218,17 +178,13 @@ void main() {
       (tester) async {
         await pumpRouter(
           tester,
-          initialState: const AuthState(
-            status: AuthStatus.authenticated,
-          ),
+          initialState: const AuthState(status: AuthStatus.authenticated),
         );
 
         expect(find.text('Duit Log'), findsOneWidget);
 
         stateController.add(
-          const AuthState(
-            status: AuthStatus.unauthenticated,
-          ),
+          const AuthState(status: AuthStatus.unauthenticated),
         );
 
         await tester.pumpAndSettle();
@@ -239,23 +195,19 @@ void main() {
       },
     );
 
-    testWidgets(
-      'remains on Splash while authentication status is unknown',
-      (tester) async {
-        await pumpRouter(
-          tester,
-          initialState: AuthState.initial(),
-        );
+    testWidgets('remains on Splash while authentication status is unknown', (
+      tester,
+    ) async {
+      await pumpRouter(tester, initialState: AuthState.initial());
 
-        stateController.add(AuthState.initial());
+      stateController.add(AuthState.initial());
 
-        await tester.pumpAndSettle();
+      await tester.pumpAndSettle();
 
-        expect(find.text('Loading...'), findsOneWidget);
+      expect(find.text('Loading...'), findsOneWidget);
 
-        await disposeRouter();
-      },
-    );
+      await disposeRouter();
+    });
   });
 }
 

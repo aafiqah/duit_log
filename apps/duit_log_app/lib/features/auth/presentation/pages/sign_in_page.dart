@@ -1,5 +1,5 @@
 import 'package:design_system/index.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -41,15 +41,18 @@ class _LoginPageState extends State<SignInPage> {
     );
   }
 
-  void _showComingSoon(String feature, SwitchLanguageState switchLanguageState) {
+  void _showComingSoon(
+    String feature,
+    SwitchLanguageState switchLanguageState,
+  ) {
     final isEnglish = switchLanguageState.locale.languageCode == 'en';
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          isEnglish 
-          ? '$feature authentication is coming soon.' 
-          : 'Pengesahan $feature akan datang tidak lama lagi.'
+          isEnglish
+              ? '$feature authentication is coming soon.'
+              : 'Pengesahan $feature akan datang tidak lama lagi.',
         ),
         behavior: SnackBarBehavior.floating,
       ),
@@ -99,7 +102,10 @@ class _LoginPageState extends State<SignInPage> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            BlocBuilder<SwitchLanguageCubit, SwitchLanguageState>(
+                            BlocBuilder<
+                              SwitchLanguageCubit,
+                              SwitchLanguageState
+                            >(
                               builder: (context, switchLanguageState) {
                                 return Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,9 +224,7 @@ class _LoginPageState extends State<SignInPage> {
         const SizedBox(height: 12),
         Text(
           local.signInSignintomanagefinances,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontSize: 15,
-          ),
+          style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
         ),
       ],
     );
@@ -263,7 +267,7 @@ class _LoginPageState extends State<SignInPage> {
                 autofillHints: const [AutofillHints.email],
                 hintText: local.signInExampleEmailAddress,
                 prefixIcon: Icons.mail_outline_rounded,
-                validator:(value) {
+                validator: (value) {
                   final email = value?.trim() ?? '';
 
                   if (email.isEmpty) {
@@ -323,7 +327,7 @@ class _LoginPageState extends State<SignInPage> {
                       vertical: 8,
                     ),
                   ),
-                  child:  Text(
+                  child: Text(
                     '${local.signInForgotPassword} ?',
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                   ),
@@ -334,7 +338,7 @@ class _LoginPageState extends State<SignInPage> {
 
               SubmitButton(
                 onPressed: isLoading ? null : _signIn,
-                
+
                 isLoading: isLoading,
                 children: [
                   Text(
@@ -343,7 +347,7 @@ class _LoginPageState extends State<SignInPage> {
                   ),
                   SizedBox(width: 12),
                   Icon(Icons.arrow_forward_rounded, size: 24),
-                ]
+                ],
               ),
 
               const SizedBox(height: 32),
@@ -371,7 +375,10 @@ class _LoginPageState extends State<SignInPage> {
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Text(
             local.signInOrcontinuewith,
-            style: TextStyle(fontSize: 15, color: theme.colorScheme.outlineVariant),
+            style: TextStyle(
+              fontSize: 15,
+              color: theme.colorScheme.outlineVariant,
+            ),
           ),
         ),
         Expanded(child: Divider(color: theme.colorScheme.outline)),
@@ -385,25 +392,27 @@ class _LoginPageState extends State<SignInPage> {
   Widget _buildAlternativeSignInButtons(
     ThemeData theme,
     AppLocalizations local,
-    SwitchLanguageState switchLanguageState
+    SwitchLanguageState switchLanguageState,
   ) {
     return Row(
       children: [
         Expanded(
           child: OutlineButton.icon(
-            onPressed: () => _showComingSoon(local.signInfaceId, switchLanguageState),
-            icon:  Icon(
-                Icons.fingerprint_rounded,
-                color: theme.colorScheme.secondary,
-                size: 25,
-              ),
-            label:Text(local.signInfaceId)
+            onPressed: () =>
+                _showComingSoon(local.signInfaceId, switchLanguageState),
+            icon: Icon(
+              Icons.fingerprint_rounded,
+              color: theme.colorScheme.secondary,
+              size: 25,
+            ),
+            label: Text(local.signInfaceId),
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
           child: OutlineButton(
-            onPressed: () => _showComingSoon(local.signIngoogle,switchLanguageState),
+            onPressed: () =>
+                _showComingSoon(local.signIngoogle, switchLanguageState),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
@@ -418,7 +427,7 @@ class _LoginPageState extends State<SignInPage> {
                 ),
                 const SizedBox(width: 10),
                 Text(local.signIngoogle),
-              ],  
+              ],
             ),
           ),
         ),

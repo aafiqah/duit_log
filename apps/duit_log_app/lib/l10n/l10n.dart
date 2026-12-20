@@ -1,8 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class L10n {
-  static const all = [
-    Locale('en'),
-    Locale('ms'),
-  ];
+  static const all = [Locale('en'), Locale('ms')];
 }

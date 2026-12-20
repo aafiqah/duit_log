@@ -10,6 +10,7 @@ resolution: workspace
 
 dependencies:
   core: ^0.0.1
+  cupertino_ui: ^1.1.8
   design_system: ^0.0.1
   finance: ^0.0.1
   flutter:
@@ -23,6 +24,7 @@ dependencies:
   get_it: ^9.3.0
   go_router: ^18.2.0
   intl: any
+  material_ui: ^1.14.0
   shared_preferences: ^2.0.0
   supabase_flutter: ^2.0.0
 

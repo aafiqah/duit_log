@@ -1,5 +1,5 @@
 import 'package:core/router/index.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/index.dart';
@@ -55,7 +55,7 @@ abstract final class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.register,
-          builder: (context, state) => const SignUpPage()
+          builder: (context, state) => const SignUpPage(),
         ),
         GoRoute(
           path: AppRoutes.forgotPassword,
@@ -75,7 +75,10 @@ abstract final class AppRouter {
               const SizedBox(height: 16),
               const Text('Page not found'),
               const SizedBox(height: 8),
-              Text(state.error?.toString() ?? 'The requested page could not be found.'),
+              Text(
+                state.error?.toString() ??
+                    'The requested page could not be found.',
+              ),
             ],
           ),
         ),

@@ -1,5 +1,5 @@
 import 'package:design_system/index.dart' as ds;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppTheme {
   static ThemeData get light => ds.DuitLogTheme.light;

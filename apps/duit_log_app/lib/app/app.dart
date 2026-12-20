@@ -1,7 +1,9 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:duit_log_app/features/auth/presentation/cubit/switchLanguage/switch_languange_cubit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:go_router/go_router.dart';
 
 import '../bootstrap/index.dart';
@@ -29,7 +31,7 @@ class DuitLogApp extends StatelessWidget {
             themeMode: ThemeMode.system,
             locale: switchLanguageState.locale,
             supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const [
+            localizationsDelegates: [
               AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -46,7 +46,9 @@ class _RegisterPageState extends State<SignUpPage> {
     if (!_acceptedTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please accept the Terms of Service and Privacy Policy.'),
+          content: Text(
+            'Please accept the Terms of Service and Privacy Policy.',
+          ),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -96,22 +98,12 @@ class _RegisterPageState extends State<SignUpPage> {
   }) {
     return InputDecoration(
       hintText: hintText,
-      hintStyle: const TextStyle(
-        color: Color(0xFF999999),
-        fontSize: 15,
-      ),
-      prefixIcon: Icon(
-        prefixIcon,
-        color: const Color(0xFF77777D),
-        size: 23,
-      ),
+      hintStyle: const TextStyle(color: Color(0xFF999999), fontSize: 15),
+      prefixIcon: Icon(prefixIcon, color: const Color(0xFF77777D), size: 23),
       suffixIcon: suffixIcon,
       filled: true,
       fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 20,
-        vertical: 19,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 19),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(18),
         borderSide: const BorderSide(color: Color(0xFFD0D0D0)),
@@ -122,10 +114,7 @@ class _RegisterPageState extends State<SignUpPage> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(18),
-        borderSide: const BorderSide(
-          color: _primaryColor,
-          width: 1.5,
-        ),
+        borderSide: const BorderSide(color: _primaryColor, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(18),
@@ -133,10 +122,7 @@ class _RegisterPageState extends State<SignUpPage> {
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(18),
-        borderSide: const BorderSide(
-          color: Color(0xFFDC2626),
-          width: 1.5,
-        ),
+        borderSide: const BorderSide(color: Color(0xFFDC2626), width: 1.5),
       ),
     );
   }
@@ -203,9 +189,7 @@ class _RegisterPageState extends State<SignUpPage> {
       suffixIcon: IconButton(
         onPressed: onVisibilityChanged,
         icon: Icon(
-          isVisible
-              ? Icons.visibility_outlined
-              : Icons.visibility_off_outlined,
+          isVisible ? Icons.visibility_outlined : Icons.visibility_off_outlined,
           color: const Color(0xFF77777D),
         ),
       ),
@@ -224,11 +208,7 @@ class _RegisterPageState extends State<SignUpPage> {
           ),
         ),
         const Spacer(),
-        const Icon(
-          Icons.circle,
-          color: _primaryColor,
-          size: 13,
-        ),
+        const Icon(Icons.circle, color: _primaryColor, size: 13),
         const SizedBox(width: 10),
         const Text(
           'Duit Log',
@@ -252,9 +232,7 @@ class _RegisterPageState extends State<SignUpPage> {
           value: _acceptedTerms,
           activeColor: _primaryColor,
           side: const BorderSide(color: Color(0xFFBDBDC3)),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(5),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
           onChanged: (value) {
             setState(() {
               _acceptedTerms = value ?? false;
@@ -268,18 +246,12 @@ class _RegisterPageState extends State<SignUpPage> {
               children: [
                 const Text(
                   'I agree to the ',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Color(0xFF55555B),
-                  ),
+                  style: TextStyle(fontSize: 14, color: Color(0xFF55555B)),
                 ),
                 _buildPolicyLink('Terms of Service'),
                 const Text(
                   ' and ',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Color(0xFF55555B),
-                  ),
+                  style: TextStyle(fontSize: 14, color: Color(0xFF55555B)),
                 ),
                 _buildPolicyLink('Privacy Policy'),
               ],
@@ -294,9 +266,7 @@ class _RegisterPageState extends State<SignUpPage> {
     return GestureDetector(
       onTap: () {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('$title page is not configured yet.'),
-          ),
+          SnackBar(content: Text('$title page is not configured yet.')),
         );
       },
       child: Text(
@@ -336,10 +306,7 @@ class _RegisterPageState extends State<SignUpPage> {
               )
             : const Text(
                 'Create Account',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
       ),
     );
@@ -352,22 +319,14 @@ class _RegisterPageState extends State<SignUpPage> {
       children: [
         const Text(
           'Already have an account?',
-          style: TextStyle(
-            fontSize: 16,
-            color: Color(0xFF55555B),
-          ),
+          style: TextStyle(fontSize: 16, color: Color(0xFF55555B)),
         ),
         TextButton(
           onPressed: () => context.go('/login'),
-          style: TextButton.styleFrom(
-            foregroundColor: _primaryColor,
-          ),
+          style: TextButton.styleFrom(foregroundColor: _primaryColor),
           child: const Text(
             'Sign In',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
         ),
       ],
@@ -453,9 +412,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                       hint: 'Alex Morgan',
                                       icon: Icons.person_outline_rounded,
                                       controller: _nameController,
-                                      autofillHints: const [
-                                        AutofillHints.name,
-                                      ],
+                                      autofillHints: const [AutofillHints.name],
                                       validator: (value) {
                                         if (value == null ||
                                             value.trim().isEmpty) {
@@ -537,8 +494,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                           return 'Please confirm your password.';
                                         }
 
-                                        if (value !=
-                                            _passwordController.text) {
+                                        if (value != _passwordController.text) {
                                           return 'Passwords do not match.';
                                         }
 

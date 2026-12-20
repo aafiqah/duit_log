@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -27,9 +26,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
     // Replace with your actual AuthBloc event.
     context.read<AuthBloc>().add(
-      AuthEvent.passwordResetRequested(
-        email: _emailController.text.trim(),
-      ),
+      AuthEvent.passwordResetRequested(email: _emailController.text.trim()),
     );
   }
 
@@ -111,15 +108,11 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.done,
-                      autofillHints: const [
-                        AutofillHints.email,
-                      ],
+                      autofillHints: const [AutofillHints.email],
                       onFieldSubmitted: (_) => _submit(),
                       decoration: InputDecoration(
                         hintText: 'Enter your email address',
-                        prefixIcon: const Icon(
-                          Icons.email_outlined,
-                        ),
+                        prefixIcon: const Icon(Icons.email_outlined),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                         ),
@@ -147,8 +140,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                       width: double.infinity,
                       height: 54,
                       child: FilledButton(
-                        onPressed: state.operation ==
-                                AuthOperation.resettingPassword
+                        onPressed:
+                            state.operation == AuthOperation.resettingPassword
                             ? null
                             : _submit,
                         style: FilledButton.styleFrom(
@@ -156,8 +149,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
-                        child: state.operation ==
-                                AuthOperation.resettingPassword
+                        child:
+                            state.operation == AuthOperation.resettingPassword
                             ? const SizedBox(
                                 width: 22,
                                 height: 22,
@@ -167,9 +160,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                               )
                             : const Text(
                                 'Send Reset Link',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                ),
+                                style: TextStyle(fontWeight: FontWeight.w600),
                               ),
                       ),
                     ),
