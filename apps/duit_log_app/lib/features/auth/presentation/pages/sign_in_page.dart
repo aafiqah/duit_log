@@ -352,7 +352,11 @@ class _LoginPageState extends State<SignInPage> {
 
               const SizedBox(height: 32),
 
-              _buildDivider(theme, local),
+              DividerWidget(
+                theme: theme,
+                hasTitle: true,
+                title: local.signInOrcontinuewith,
+              ),
 
               const SizedBox(height: 28),
 
@@ -361,28 +365,6 @@ class _LoginPageState extends State<SignInPage> {
           ),
         ),
       ),
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Divider
-  // ---------------------------------------------------------------------------
-  Widget _buildDivider(ThemeData theme, AppLocalizations local) {
-    return Row(
-      children: [
-        Expanded(child: Divider(color: theme.colorScheme.outline)),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Text(
-            local.signInOrcontinuewith,
-            style: TextStyle(
-              fontSize: 15,
-              color: theme.colorScheme.outlineVariant,
-            ),
-          ),
-        ),
-        Expanded(child: Divider(color: theme.colorScheme.outline)),
-      ],
     );
   }
 
