@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/index.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../l10n/index.dart';
 import '../../index.dart';
@@ -319,7 +320,7 @@ class _LoginPageState extends State<SignInPage> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () => context.go('/forgot-password'),
+                  onPressed: () => context.push(AppRoutes.forgotPassword),
                   style: TextButton.styleFrom(
                     foregroundColor: theme.colorScheme.secondary,
                     padding: const EdgeInsets.symmetric(
@@ -431,7 +432,7 @@ class _LoginPageState extends State<SignInPage> {
           style: theme.textTheme.bodyLarge,
         ),
         TextButton(
-          onPressed: () => context.go('/register'),
+          onPressed: () => context.push(AppRoutes.register),
           style: TextButton.styleFrom(
             foregroundColor: theme.colorScheme.secondary,
             padding: const EdgeInsets.symmetric(horizontal: 4),

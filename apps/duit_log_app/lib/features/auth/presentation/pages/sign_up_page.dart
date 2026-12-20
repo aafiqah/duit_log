@@ -200,7 +200,7 @@ class _RegisterPageState extends State<SignUpPage> {
     return Row(
       children: [
         IconButton(
-          onPressed: () => context.go('/login'),
+          onPressed: () => context.pop(),
           icon: const Icon(
             Icons.arrow_back_rounded,
             size: 30,
@@ -322,7 +322,7 @@ class _RegisterPageState extends State<SignUpPage> {
           style: TextStyle(fontSize: 16, color: Color(0xFF55555B)),
         ),
         TextButton(
-          onPressed: () => context.go('/login'),
+          onPressed: () => context.pop(),
           style: TextButton.styleFrom(foregroundColor: _primaryColor),
           child: const Text(
             'Sign In',
