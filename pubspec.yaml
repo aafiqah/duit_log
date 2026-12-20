@@ -69,20 +69,12 @@ melos:
       run: melos run launch:icons && melos run native:splash
 
     # iOS CocoaPods
-    # pods:duit_log_app:
-    #   description: Install iOS CocoaPods dependencies
-    #   run: |
-    #     cd apps/duit_log_app/ios
-    #     fvm flutter precache --ios
-    #     pod install --repo-update
-
-    # fix:ios:duit_log_app:
-    #   description: Deep clean iOS and reinstall CocoaPods dependencies
-    #   run: |
-    #     melos run clean
-    #     melos bootstrap
-    #     cd apps/duit_log_app/ios
-    #     rm -rf Pods
-    #     rm -rf ~/Library/Developer/Xcode/DerivedData/*
-    #     fvm flutter precache --ios
-    #     pod install --repo-update
+    ios:clean:
+      description: Clean iOS build artifacts
+      run: |
+        fvm flutter clean
+        rm -rf ios/Pods
+        rm -rf ios/.symlinks
+        rm -rf ios/Podfile.lock
+        rm -rf ~/Library/Developer/Xcode/DerivedData/*
+        fvm flutter pub get
