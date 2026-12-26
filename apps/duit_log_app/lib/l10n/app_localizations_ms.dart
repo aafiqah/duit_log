@@ -18,7 +18,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get and => 'dan';
 
   @override
-  String get page => 'Halaman';
+  String get page => 'halaman';
 
   @override
   String get emailAddress => 'Alamat E-mel';
@@ -115,4 +115,19 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get signUpPasswordsdonotmatch => 'Kata laluan tidak sepadan';
+
+  @override
+  String get forgotPassword => 'Lupa Kata Laluan';
+
+  @override
+  String get forgotPasswordDesc => 'Jangan risau! Masukkan alamat e-mel yang dikaitkan dengan akaun anda dan kami akan menghantar pautan untuk menetapkan semula kata laluan anda';
+
+  @override
+  String get forgotPasswordEnteremailaddress => 'Masukkan alamat e-mel anda';
+
+  @override
+  String get forgotPasswordSendrResetLink => 'Hantar Pautan Tetapan Semula';
+
+  @override
+  String get forgotPasswordMessage => 'Jika akaun wujud untuk e-mel tersebut, kami akan menghantar pautan tetapan semula kata laluan';
 }

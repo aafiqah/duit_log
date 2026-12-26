@@ -115,4 +115,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signUpPasswordsdonotmatch => 'Passwords do not match';
+
+  @override
+  String get forgotPassword => 'Forgot Password';
+
+  @override
+  String get forgotPasswordDesc => 'No worries! Enter the email address associated with your account and we will send you a link to reset your password';
+
+  @override
+  String get forgotPasswordEnteremailaddress => 'Enter your email address';
+
+  @override
+  String get forgotPasswordSendrResetLink => 'Send Reset Link';
+
+  @override
+  String get forgotPasswordMessage => 'If an account exists for that email, we will send a password reset link';
 }

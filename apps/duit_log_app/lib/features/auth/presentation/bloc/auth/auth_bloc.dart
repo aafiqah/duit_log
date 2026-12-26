@@ -49,31 +49,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   void _onAuthStatusChanged(AuthStatusChanged event, Emitter<AuthState> emit) {
     final user = event.user;
 
-    emit(
-      state.copyWith(
-        status: user == null
-            ? AuthStatus.unauthenticated
-            : AuthStatus.authenticated,
-        user: user,
-      ),
-    );
+    emit(state.copyWith(status: user == null ? AuthStatus.unauthenticated : AuthStatus.authenticated, user: user));
   }
 
   // ---------------------------------------------------------------------------
   // Sign in
   // ---------------------------------------------------------------------------
 
-  Future<void> _onSignInRequested(
-    AuthSignInRequested event,
-    Emitter<AuthState> emit,
-  ) async {
-    emit(
-      state.copyWith(
-        operation: AuthOperation.signingIn,
-        errorMessage: null,
-        successMessage: null,
-      ),
-    );
+  Future<void> _onSignInRequested(AuthSignInRequested event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(operation: AuthOperation.signingIn, errorMessage: null, successMessage: null));
 
     try {
       await _signIn(email: event.email.trim(), password: event.password);
@@ -82,9 +66,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
       emit(
         state.copyWith(
-          status: user == null
-              ? AuthStatus.unauthenticated
-              : AuthStatus.authenticated,
+          status: user == null ? AuthStatus.unauthenticated : AuthStatus.authenticated,
           user: user,
           operation: AuthOperation.idle,
         ),
@@ -92,12 +74,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     } catch (error, stackTrace) {
       addError(error, stackTrace);
 
-      emit(
-        state.copyWith(
-          operation: AuthOperation.idle,
-          errorMessage: _mapError(error),
-        ),
-      );
+      emit(state.copyWith(operation: AuthOperation.idle, errorMessage: _mapError(error)));
     }
   }
 
@@ -105,24 +82,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   // Sign up
   // ---------------------------------------------------------------------------
 
-  Future<void> _onSignUpRequested(
-    AuthSignUpRequested event,
-    Emitter<AuthState> emit,
-  ) async {
-    emit(
-      state.copyWith(
-        operation: AuthOperation.signingUp,
-        errorMessage: null,
-        successMessage: null,
-      ),
-    );
+  Future<void> _onSignUpRequested(AuthSignUpRequested event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(operation: AuthOperation.signingUp, errorMessage: null, successMessage: null));
 
     try {
-      await _signUp(
-        fullName: event.fullName,
-        email: event.email.trim(),
-        password: event.password,
-      );
+      await _signUp(fullName: event.fullName, email: event.email.trim(), password: event.password);
 
       final user = _getCurrentUser();
 
@@ -136,23 +100,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           ),
         );
       } else {
-        emit(
-          state.copyWith(
-            status: AuthStatus.authenticated,
-            user: user,
-            operation: AuthOperation.idle,
-          ),
-        );
+        emit(state.copyWith(status: AuthStatus.authenticated, user: user, operation: AuthOperation.idle));
       }
     } catch (error, stackTrace) {
       addError(error, stackTrace);
 
-      emit(
-        state.copyWith(
-          operation: AuthOperation.idle,
-          errorMessage: _mapError(error),
-        ),
-      );
+      emit(state.copyWith(operation: AuthOperation.idle, errorMessage: _mapError(error)));
     }
   }
 
@@ -160,37 +113,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   // Sign out
   // ---------------------------------------------------------------------------
 
-  Future<void> _onSignOutRequested(
-    AuthSignOutRequested event,
-    Emitter<AuthState> emit,
-  ) async {
-    emit(
-      state.copyWith(
-        operation: AuthOperation.signingOut,
-        errorMessage: null,
-        successMessage: null,
-      ),
-    );
+  Future<void> _onSignOutRequested(AuthSignOutRequested event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(operation: AuthOperation.signingOut, errorMessage: null, successMessage: null));
 
     try {
       await _signOut();
 
-      emit(
-        state.copyWith(
-          status: AuthStatus.unauthenticated,
-          user: null,
-          operation: AuthOperation.idle,
-        ),
-      );
+      emit(state.copyWith(status: AuthStatus.unauthenticated, user: null, operation: AuthOperation.idle));
     } catch (error, stackTrace) {
       addError(error, stackTrace);
 
-      emit(
-        state.copyWith(
-          operation: AuthOperation.idle,
-          errorMessage: _mapError(error),
-        ),
-      );
+      emit(state.copyWith(operation: AuthOperation.idle, errorMessage: _mapError(error)));
     }
   }
 
@@ -198,17 +131,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   // Password reset
   // ---------------------------------------------------------------------------
 
-  Future<void> _onPasswordResetRequested(
-    AuthPasswordResetRequested event,
-    Emitter<AuthState> emit,
-  ) async {
-    emit(
-      state.copyWith(
-        operation: AuthOperation.resettingPassword,
-        errorMessage: null,
-        successMessage: null,
-      ),
-    );
+  Future<void> _onPasswordResetRequested(AuthPasswordResetRequested event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(operation: AuthOperation.resettingPassword, errorMessage: null, successMessage: null));
 
     try {
       await _resetPassword(email: event.email.trim());
@@ -216,18 +140,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(
         state.copyWith(
           operation: AuthOperation.idle,
-          successMessage: 'Password reset email sent successfully.',
+          successMessage: 'If an account exists for that email, we`ll send a password reset link.',
         ),
       );
     } catch (error, stackTrace) {
       addError(error, stackTrace);
 
-      emit(
-        state.copyWith(
-          operation: AuthOperation.idle,
-          errorMessage: _mapError(error),
-        ),
-      );
+      emit(state.copyWith(operation: AuthOperation.idle, errorMessage: _mapError(error)));
     }
   }
 

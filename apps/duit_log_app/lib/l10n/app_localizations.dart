@@ -310,6 +310,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passwords do not match'**
   String get signUpPasswordsdonotmatch;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password'**
+  String get forgotPassword;
+
+  /// No description provided for @forgotPasswordDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No worries! Enter the email address associated with your account and we will send you a link to reset your password'**
+  String get forgotPasswordDesc;
+
+  /// No description provided for @forgotPasswordEnteremailaddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address'**
+  String get forgotPasswordEnteremailaddress;
+
+  /// No description provided for @forgotPasswordSendrResetLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get forgotPasswordSendrResetLink;
+
+  /// No description provided for @forgotPasswordMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for that email, we will send a password reset link'**
+  String get forgotPasswordMessage;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

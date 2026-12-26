@@ -4,7 +4,7 @@
   "appTitleShort": "Log Duit",
 
   "and": "dan",
-  "page": "Halaman",
+  "page": "halaman",
   "emailAddress": "Alamat E-mel",
   "exampleEmailAddress": "nama@contoh.com",
   "enteryouremailaddress": "Sila masukkan alamat e-mel anda",
@@ -38,5 +38,11 @@
   "signUpConfirmPassword": "Sahkan Kata Laluan",
   "signUpReenterpassword": "Masukkan semula kata laluan anda",
   "signUpConfirmyourpassword": "Sila sahkan kata laluan anda",
-  "signUpPasswordsdonotmatch": "Kata laluan tidak sepadan"
+  "signUpPasswordsdonotmatch": "Kata laluan tidak sepadan",
+
+  "forgotPassword": "Lupa Kata Laluan",
+  "forgotPasswordDesc": "Jangan risau! Masukkan alamat e-mel yang dikaitkan dengan akaun anda dan kami akan menghantar pautan untuk menetapkan semula kata laluan anda",
+  "forgotPasswordEnteremailaddress": "Masukkan alamat e-mel anda",
+  "forgotPasswordSendrResetLink": "Hantar Pautan Tetapan Semula",
+  "forgotPasswordMessage": "Jika akaun wujud untuk e-mel tersebut, kami akan menghantar pautan tetapan semula kata laluan"
 }
