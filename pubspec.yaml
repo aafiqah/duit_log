@@ -1,3 +1,4 @@
+
 name: duit_log_workspace
 description: Root Flutter application
 publish_to: none
@@ -14,16 +15,66 @@ workspace:
 dev_dependencies:
   melos: ^8.6.0
 
+dependency_overrides:
+  cli_util: ^0.6.0
+
 melos:
   scripts:
+    # Workspace
     analyze:
-      run: melos exec -- flutter analyze
+      description: Analyze all workspace packages
+      run: melos exec --concurrency=1 -- fvm flutter analyze
 
     format:
-      run: dart format .
+      description: Format all Dart files
+      run: fvm dart format .
 
-    test:
-      run: melos exec -- flutter test
+    clean:
+      description: Clean all workspace packages
+      run: melos exec --concurrency=1 -- fvm flutter clean
 
+    get:
+      description: Resolve dependencies for all workspace packages
+      run: melos exec --concurrency=1 -- fvm flutter pub get
+
+    setup:
+      description: Complete workspace setup
+      run: melos run clean && melos run get && melos run gen:l10n && melos run codegen:duit_log_app
+
+    # Code generation
     codegen:duit_log_app:
-      run: melos exec --scope=duit_log_app -- dart run build_runner build --delete-conflicting-outputs
+      description: Generate app code
+      run: melos exec --scope=duit_log_app -- fvm dart run build_runner build --delete-conflicting-outputs
+
+    gen:l10n:
+      description: Generate application localizations
+      run: melos exec --scope=duit_log_app -- fvm flutter gen-l10n
+
+    # Testing
+    test:app_router_test:
+      description: Run app router tests
+      run: melos exec --scope=duit_log_app -- fvm flutter test test/app/app_router_test.dart
+
+    # App assets
+    launch:icons:
+      description: Generate launcher icons
+      run: melos exec --scope=duit_log_app -- fvm dart run flutter_launcher_icons
+
+    native:splash:
+      description: Generate native splash screen
+      run: melos exec --scope=duit_log_app -- fvm dart run flutter_native_splash:create
+
+    generate:assets:
+      description: Generate app icons and splash screen
+      run: melos run launch:icons && melos run native:splash
+
+    # iOS CocoaPods
+    ios:clean:
+      description: Clean iOS build artifacts
+      run: |
+        fvm flutter clean
+        rm -rf ios/Pods
+        rm -rf ios/.symlinks
+        rm -rf ios/Podfile.lock
+        rm -rf ~/Library/Developer/Xcode/DerivedData/*
+        fvm flutter pub get

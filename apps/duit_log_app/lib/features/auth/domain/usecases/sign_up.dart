@@ -5,7 +5,15 @@ class SignUp {
 
   final AuthRepository _repository;
 
-  Future<AuthUser?> call({required String email, required String password}) {
-    return _repository.signUp(email: email, password: password);
+  Future<AuthUser?> call({
+    required String fullName, 
+    required String email, 
+    required String password,
+  }) {
+    return _repository.signUp(
+      fullName: fullName,
+      email: email,
+      password: password,
+    );
   }
 }

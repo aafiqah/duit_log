@@ -1,17 +1,75 @@
-# duit_log_app
+## 🚀 GoRouter Navigation Guide
 
-A new Flutter project.
+### Navigation Methods
 
-## Getting Started
+| Method | Description |
+|---|---|
+| `context.go()` | Navigate to another route (replace current route stack). |
+| `context.push()` | Open a new page and keep the previous page in the stack. |
+| `context.pop()` | Return to the previous page. |
+| `context.canPop()` | Check whether the current page can go back. |
+| `navigationShell.goBranch()` | Switch between bottom navigation tabs. |
 
-This project is a starting point for a Flutter application.
+### Navigation Examples
 
-A few resources to get you started if this is your first Flutter project:
+**1. Main Navigation (`go`)**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```dart
+// Login → Home
+context.go(AppRoutes.home);
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+// Navigate to Transactions
+context.go(AppRoutes.transactions);
+
+// Navigate to Budget
+context.go(AppRoutes.budget);
+```
+
+**2. Secondary Navigation (`push`)**
+
+```dart
+// Open Transaction Detail
+context.push('/transactions/detail/123');
+
+// Open Add Transaction
+context.push('/transactions/add');
+```
+
+**3. Back Navigation (`pop`)**
+
+```dart
+// Return to previous page
+context.pop();
+```
+
+**4. Safe Back Navigation**
+
+```dart
+if (context.canPop()) {
+  context.pop();
+} else {
+  context.go(AppRoutes.home);
+}
+```
+
+### Navigation Flow Reference
+
+| From | To | Method |
+|---|---|---|
+| Login | Home | `context.go()` |
+| Home | Transactions Tab | `context.go()` |
+| Transactions | Transaction Detail | `context.push()` |
+| Transactions | Add Transaction | `context.push()` |
+| Transaction Detail | Previous Page | `context.pop()` |
+| Add Transaction | Previous Page | `context.pop()` |
+| Bottom Navigation | Another Tab | `navigationShell.goBranch()` |
+
+### Best Practices
+
+- **`go()`** — Main navigation and top-level destinations.
+- **`push()`** — Secondary pages such as Details, Add and Edit.
+- **`pop()`** — Return to the previous page.
+- **`canPop()`** — Check whether back navigation is possible.
+- **`goBranch()`** — Switch bottom navigation tabs while preserving branch state.
+
+> **Quick Reminder:** `go()` = Navigate · `push()` = Open · `pop()` = Back
