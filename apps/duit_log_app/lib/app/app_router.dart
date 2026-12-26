@@ -7,65 +7,54 @@ import '../features/index.dart';
 import 'index.dart';
 
 abstract final class AppRouter {
-  static final _rootNavigatorHome = GlobalKey<NavigatorState>(
-    debugLabel: 'shellHome',
-  );
+  static final _rootNavigatorKey = GlobalKey<NavigatorState>();
+  static final _rootNavigatorHome = GlobalKey<NavigatorState>(debugLabel: 'shellHome');
 
-  static GoRouter create({
-    required AuthRouterNotifier<AuthState> authNotifier,
-  }) {
+  static GoRouter create({required AuthRouterNotifier<AuthState> authNotifier}) {
     return GoRouter(
-      initialLocation: AppRoutes.splash,
+      initialLocation: AuthRoutes.splash,
       debugLogDiagnostics: kDebugMode,
       refreshListenable: authNotifier,
+      navigatorKey: _rootNavigatorKey,
+
       redirect: (context, state) {
         final status = authNotifier.status;
         final location = state.matchedLocation;
-        final isSplash = location == AppRoutes.splash;
-        final isAuthRoute = {
-          AppRoutes.login,
-          AppRoutes.register,
-          AppRoutes.forgotPassword,
-        }.contains(location);
 
-        // Wait until the initial authentication status is resolved.
+        final isSplash = location == AuthRoutes.splash;
+
+        final isAuthRoute = location == AuthRoutes.auth || location.startsWith('${AuthRoutes.auth}/');
+
+        // Wait for authentication status.
         if (status == AuthRouterStatus.unknown) {
-          return isSplash ? null : AppRoutes.splash;
+          return isSplash ? null : AuthRoutes.splash;
         }
 
-        // Unauthenticated users can only access authentication pages.
+        // Unauthenticated users.
         if (status == AuthRouterStatus.unauthenticated) {
           if (isAuthRoute) return null;
 
-          return AppRoutes.login;
+          return AuthRoutes.auth;
         }
 
-        // Authenticated users should not access authentication pages.
+        // Authenticated users.
         if (status == AuthRouterStatus.authenticated) {
           if (isSplash || isAuthRoute) {
-            return AppRoutes.home;
+            return AuthRoutes.home;
           }
         }
 
         return null;
       },
+
       routes: [
-        GoRoute(
-          path: AppRoutes.splash,
-          builder: (context, state) => const SplashPage(),
-        ),
-        GoRoute(
-          path: AppRoutes.login,
-          builder: (context, state) => const SignInPage(),
-        ),
-        GoRoute(
-          path: AppRoutes.register,
-          builder: (context, state) => const SignUpPage(),
-        ),
-        GoRoute(
-          path: AppRoutes.forgotPassword,
-          builder: (context, state) => const ForgotPasswordPage(),
-        ),
+        // Splash
+        GoRoute(path: AuthRoutes.splash, builder: (context, state) => const SplashPage()),
+
+        // Authentication
+       ...buildAuthRoutes(),
+
+        // Main navigation
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
             return MainWrapper(navigationShell: navigationShell);
@@ -73,57 +62,12 @@ abstract final class AppRouter {
           branches: [
             StatefulShellBranch(
               navigatorKey: _rootNavigatorHome,
-              initialLocation: AppRoutes.home,
-              routes: [
-                GoRoute(
-                  path: AppRoutes.home,
-                  builder: (context, state) => const HomePage(),
-                ),
-              ],
+              routes: [GoRoute(path: AuthRoutes.home, builder: (context, state) => const HomePage())],
             ),
-            // StatefulShellBranch(
-            //   navigatorKey: _rootNavigatorHome,
-            //   initialLocation: AppRoutes.home,
-            //   routes: [
-            //     // GoRoute(
-            //     //   path: AppRoutes.transactions,
-            //     //   builder: (context, state) => const TransactionsPage(),
-            //     //   routes: [
-            //     //     GoRoute(
-            //     //       path: AppRoutes.transactionDetail,
-            //     //       builder: (context, state) {
-            //     //         final id = state.pathParameters['id']!;
-            //     //         return TransactionDetailPage(id: id);
-            //     //       },
-            //     //     ),
-            //     //     GoRoute(
-            //     //       path: AppRoutes.addTransaction,
-            //     //       builder: (context, state) =>
-            //     //           const AddTransactionPage(),
-            //     //     ),
-            //     //   ],
-            //     // ),
-            //   ],
-            // ),
-            // StatefulShellBranch(
-            //   routes: [
-            //     // GoRoute(
-            //     //   path: AppRoutes.budget,
-            //     //   builder: (context, state) => const BudgetPage(),
-            //     // ),
-            //   ],
-            // ),
-            // StatefulShellBranch(
-            //   routes: [
-            //     // GoRoute(
-            //     //   path: AppRoutes.profile,
-            //     //   builder: (context, state) => const ProfilePage(),
-            //     // ),
-            //   ],
-            // ),
           ],
         ),
       ],
+
       errorBuilder: (context, state) => Scaffold(
         body: Center(
           child: Column(
@@ -133,10 +77,7 @@ abstract final class AppRouter {
               const SizedBox(height: 16),
               const Text('Page not found'),
               const SizedBox(height: 8),
-              Text(
-                state.error?.toString() ??
-                    'The requested page could not be found.',
-              ),
+              Text(state.error?.toString() ?? 'The requested page could not be found.', textAlign: TextAlign.center),
             ],
           ),
         ),
