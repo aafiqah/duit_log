@@ -137,7 +137,18 @@ class _RegisterPageState extends State<SignUpPage> {
 
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(message), behavior: SnackBarBehavior.floating));
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                message == 'Please check your email to confirm your account.'
+                    ? '${local.signUpMessage}.'
+                    : message == 'Something went wrong. Please try again.'
+                    ? '${local.errorMessage}.'
+                    : message,
+              ),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
       },
       builder: (context, state) {
         final isLoading = state.operation == AuthOperation.signingUp;

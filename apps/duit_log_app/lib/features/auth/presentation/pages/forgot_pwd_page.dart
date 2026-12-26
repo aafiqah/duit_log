@@ -54,6 +54,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
               content: Text(
                 message == 'If an account exists for that email, we`ll send a password reset link.'
                     ? '${local.forgotPasswordMessage}.'
+                    : message == 'Something went wrong. Please try again.'
+                    ? '${local.errorMessage}.'
                     : message,
               ),
               behavior: SnackBarBehavior.floating,

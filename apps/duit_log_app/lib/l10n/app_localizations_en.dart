@@ -21,6 +21,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get page => 'page';
 
   @override
+  String get errorMessage => 'Something went wrong. Please try again.';
+
+  @override
   String get emailAddress => 'Email Address';
 
   @override
@@ -115,6 +118,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signUpPasswordsdonotmatch => 'Passwords do not match';
+
+  @override
+  String get signUpMessage => 'Please check your email to confirm your account';
 
   @override
   String get forgotPassword => 'Forgot Password';

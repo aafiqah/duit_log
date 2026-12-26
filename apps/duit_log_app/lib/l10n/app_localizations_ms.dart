@@ -21,6 +21,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get page => 'halaman';
 
   @override
+  String get errorMessage => 'Sesuatu telah berlaku. Sila cuba lagi.';
+
+  @override
   String get emailAddress => 'Alamat E-mel';
 
   @override
@@ -115,6 +118,9 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get signUpPasswordsdonotmatch => 'Kata laluan tidak sepadan';
+
+  @override
+  String get signUpMessage => 'Sila semak e-mel anda untuk mengesahkan akaun anda';
 
   @override
   String get forgotPassword => 'Lupa Kata Laluan';

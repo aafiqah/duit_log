@@ -5,6 +5,7 @@
 
   "and": "dan",
   "page": "halaman",
+  "errorMessage": "Sesuatu telah berlaku. Sila cuba lagi.",
   "emailAddress": "Alamat E-mel",
   "exampleEmailAddress": "nama@contoh.com",
   "enteryouremailaddress": "Sila masukkan alamat e-mel anda",
@@ -39,6 +40,7 @@
   "signUpReenterpassword": "Masukkan semula kata laluan anda",
   "signUpConfirmyourpassword": "Sila sahkan kata laluan anda",
   "signUpPasswordsdonotmatch": "Kata laluan tidak sepadan",
+  "signUpMessage":"Sila semak e-mel anda untuk mengesahkan akaun anda",
 
   "forgotPassword": "Lupa Kata Laluan",
   "forgotPasswordDesc": "Jangan risau! Masukkan alamat e-mel yang dikaitkan dengan akaun anda dan kami akan menghantar pautan untuk menetapkan semula kata laluan anda",

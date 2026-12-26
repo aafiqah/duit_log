@@ -119,6 +119,12 @@ abstract class AppLocalizations {
   /// **'page'**
   String get page;
 
+  /// No description provided for @errorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorMessage;
+
   /// No description provided for @emailAddress.
   ///
   /// In en, this message translates to:
@@ -310,6 +316,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passwords do not match'**
   String get signUpPasswordsdonotmatch;
+
+  /// No description provided for @signUpMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your email to confirm your account'**
+  String get signUpMessage;
 
   /// No description provided for @forgotPassword.
   ///

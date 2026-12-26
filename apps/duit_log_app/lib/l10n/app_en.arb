@@ -5,6 +5,7 @@
 
   "and": "and",
   "page": "page",
+  "errorMessage":"Something went wrong. Please try again.",
   "emailAddress": "Email Address",
   "exampleEmailAddress": "name@example.com",
   "enteryouremailaddress": "Please enter your email address",
@@ -39,6 +40,7 @@
   "signUpReenterpassword": "Re-enter your password",
   "signUpConfirmyourpassword": "Please confirm your password",
   "signUpPasswordsdonotmatch": "Passwords do not match",
+  "signUpMessage":"Please check your email to confirm your account",
 
   "forgotPassword":"Forgot Password",
   "forgotPasswordDesc":"No worries! Enter the email address associated with your account and we will send you a link to reset your password",
