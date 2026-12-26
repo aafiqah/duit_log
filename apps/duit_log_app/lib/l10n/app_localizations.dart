@@ -101,6 +101,54 @@ abstract class AppLocalizations {
   /// **'Duit Log App'**
   String get appTitle;
 
+  /// No description provided for @appTitleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Duit Log'**
+  String get appTitleShort;
+
+  /// No description provided for @and.
+  ///
+  /// In en, this message translates to:
+  /// **'and'**
+  String get and;
+
+  /// No description provided for @page.
+  ///
+  /// In en, this message translates to:
+  /// **'page'**
+  String get page;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddress;
+
+  /// No description provided for @exampleEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get exampleEmailAddress;
+
+  /// No description provided for @enteryouremailaddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email address'**
+  String get enteryouremailaddress;
+
+  /// No description provided for @entervalidemailaddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get entervalidemailaddress;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
   /// No description provided for @signIn.
   ///
   /// In en, this message translates to:
@@ -130,36 +178,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in to manage your finances'**
   String get signInSignintomanagefinances;
-
-  /// No description provided for @signInEmailAddress.
-  ///
-  /// In en, this message translates to:
-  /// **'Email Address'**
-  String get signInEmailAddress;
-
-  /// No description provided for @signInExampleEmailAddress.
-  ///
-  /// In en, this message translates to:
-  /// **'name@example.com'**
-  String get signInExampleEmailAddress;
-
-  /// No description provided for @signInEnteryouremailaddress.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter your email address'**
-  String get signInEnteryouremailaddress;
-
-  /// No description provided for @signInEntervalidemailaddress.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid email address'**
-  String get signInEntervalidemailaddress;
-
-  /// No description provided for @signInPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Password'**
-  String get signInPassword;
 
   /// No description provided for @signInEnteryourpassword.
   ///
@@ -196,6 +214,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign Up'**
   String get signUp;
+
+  /// No description provided for @signUpCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get signUpCreateAccount;
+
+  /// No description provided for @signUpDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Start managing your bills and expenses smarter'**
+  String get signUpDesc;
+
+  /// No description provided for @signUpPleaseAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the'**
+  String get signUpPleaseAccept;
+
+  /// No description provided for @signUpAgreeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the'**
+  String get signUpAgreeTo;
+
+  /// No description provided for @signUpTermofService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get signUpTermofService;
+
+  /// No description provided for @signUpPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get signUpPrivacyPolicy;
+
+  /// No description provided for @signUpNotConfiguredYet.
+  ///
+  /// In en, this message translates to:
+  /// **'is not configured yet'**
+  String get signUpNotConfiguredYet;
+
+  /// No description provided for @signUpFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get signUpFullName;
+
+  /// No description provided for @signUpPleaseFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name'**
+  String get signUpPleaseFullName;
+
+  /// No description provided for @signUpCreatestrongpassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a strong password'**
+  String get signUpCreatestrongpassword;
+
+  /// No description provided for @signUpPleaseenterapassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a password'**
+  String get signUpPleaseenterapassword;
+
+  /// No description provided for @signUpPasswordatleastcharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least 8 characters'**
+  String get signUpPasswordatleastcharacters;
+
+  /// No description provided for @signUpConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get signUpConfirmPassword;
+
+  /// No description provided for @signUpReenterpassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get signUpReenterpassword;
+
+  /// No description provided for @signUpConfirmyourpassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get signUpConfirmyourpassword;
+
+  /// No description provided for @signUpPasswordsdonotmatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get signUpPasswordsdonotmatch;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

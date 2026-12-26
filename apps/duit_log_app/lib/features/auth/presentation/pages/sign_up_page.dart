@@ -1,8 +1,12 @@
+import 'package:design_system/index.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../gen/assets.gen.dart';
+import '../../../../l10n/index.dart';
 import '../../index.dart';
+import '../cubit/index.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -16,7 +20,6 @@ class _RegisterPageState extends State<SignUpPage> {
 
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
-  final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
@@ -24,30 +27,25 @@ class _RegisterPageState extends State<SignUpPage> {
   bool _isConfirmPasswordVisible = false;
   bool _acceptedTerms = false;
 
-  static const _primaryColor = Color(0xFF7C3AED);
-  static const _navyColor = Color(0xFF172554);
-  static const _backgroundColor = Color(0xFFFAF8FC);
-
   @override
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
-    _phoneController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
   }
 
-  void _register() {
+  void _register(AppLocalizations local) {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) return;
 
     if (!_acceptedTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Please accept the Terms of Service and Privacy Policy.',
+            '${local.signUpPleaseAccept} ${local.signUpTermofService} ${local.and} ${local.signUpPrivacyPolicy}.',
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -59,178 +57,18 @@ class _RegisterPageState extends State<SignUpPage> {
       AuthEvent.signUpRequested(
         fullName: _nameController.text,
         email: _emailController.text.trim(),
-        phoneNumber: _phoneController.text,
         password: _passwordController.text,
       ),
     );
   }
 
-  String? _validateEmail(String? value) {
-    final email = value?.trim() ?? '';
-
-    if (email.isEmpty) {
-      return 'Please enter your email address.';
-    }
-
-    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
-      return 'Please enter a valid email address.';
-    }
-
-    return null;
-  }
-
-  String? _validatePassword(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Please enter a password.';
-    }
-
-    if (value.length < 8) {
-      return 'Password must contain at least 8 characters.';
-    }
-
-    return null;
-  }
-
-  InputDecoration _inputDecoration({
-    required String hintText,
-    required IconData prefixIcon,
-    Widget? suffixIcon,
-  }) {
-    return InputDecoration(
-      hintText: hintText,
-      hintStyle: const TextStyle(color: Color(0xFF999999), fontSize: 15),
-      prefixIcon: Icon(prefixIcon, color: const Color(0xFF77777D), size: 23),
-      suffixIcon: suffixIcon,
-      filled: true,
-      fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 19),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
-        borderSide: const BorderSide(color: Color(0xFFD0D0D0)),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
-        borderSide: const BorderSide(color: Color(0xFFD0D0D0)),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
-        borderSide: const BorderSide(color: _primaryColor, width: 1.5),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
-        borderSide: const BorderSide(color: Color(0xFFDC2626)),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
-        borderSide: const BorderSide(color: Color(0xFFDC2626), width: 1.5),
-      ),
-    );
-  }
-
-  Widget _buildField({
-    required String label,
-    required String hint,
-    required IconData icon,
-    required TextEditingController controller,
-    TextInputType keyboardType = TextInputType.text,
-    TextInputAction textInputAction = TextInputAction.next,
-    Iterable<String>? autofillHints,
-    String? Function(String?)? validator,
-    bool obscureText = false,
-    Widget? suffixIcon,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-            color: Color(0xFF19191F),
-          ),
-        ),
-        const SizedBox(height: 10),
-        TextFormField(
-          controller: controller,
-          keyboardType: keyboardType,
-          textInputAction: textInputAction,
-          autofillHints: autofillHints,
-          obscureText: obscureText,
-          autocorrect: false,
-          decoration: _inputDecoration(
-            hintText: hint,
-            prefixIcon: icon,
-            suffixIcon: suffixIcon,
-          ),
-          validator: validator,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildPasswordField({
-    required String label,
-    required String hint,
-    required TextEditingController controller,
-    required bool isVisible,
-    required VoidCallback onVisibilityChanged,
-    String? Function(String?)? validator,
-    TextInputAction textInputAction = TextInputAction.next,
-  }) {
-    return _buildField(
-      label: label,
-      hint: hint,
-      icon: Icons.lock_outline_rounded,
-      controller: controller,
-      obscureText: !isVisible,
-      textInputAction: textInputAction,
-      validator: validator,
-      suffixIcon: IconButton(
-        onPressed: onVisibilityChanged,
-        icon: Icon(
-          isVisible ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-          color: const Color(0xFF77777D),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBrand() {
-    return Row(
-      children: [
-        IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(
-            Icons.arrow_back_rounded,
-            size: 30,
-            color: Color(0xFF19191F),
-          ),
-        ),
-        const Spacer(),
-        const Icon(Icons.circle, color: _primaryColor, size: 13),
-        const SizedBox(width: 10),
-        const Text(
-          'Duit Log',
-          style: TextStyle(
-            fontSize: 19,
-            fontWeight: FontWeight.w500,
-            color: Color(0xFF55555B),
-          ),
-        ),
-        const Spacer(),
-        const SizedBox(width: 48),
-      ],
-    );
-  }
-
-  Widget _buildTermsCheckbox() {
+  Widget _buildTermsCheckbox(ColorScheme colorScheme, AppLocalizations local, SwitchLanguageState switchLanguageState) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Checkbox(
           value: _acceptedTerms,
-          activeColor: _primaryColor,
+          activeColor: colorScheme.primary,
           side: const BorderSide(color: Color(0xFFBDBDC3)),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
           onChanged: (value) {
@@ -244,16 +82,10 @@ class _RegisterPageState extends State<SignUpPage> {
             padding: const EdgeInsets.only(top: 11),
             child: Wrap(
               children: [
-                const Text(
-                  'I agree to the ',
-                  style: TextStyle(fontSize: 14, color: Color(0xFF55555B)),
-                ),
-                _buildPolicyLink('Terms of Service'),
-                const Text(
-                  ' and ',
-                  style: TextStyle(fontSize: 14, color: Color(0xFF55555B)),
-                ),
-                _buildPolicyLink('Privacy Policy'),
+                Text('${local.signUpAgreeTo} ', style: TextStyle(fontSize: 14, color: Color(0xFF55555B))),
+                _buildPolicyLink(switchLanguageState, local.signUpTermofService, colorScheme, local),
+                Text(' ${local.and} ', style: TextStyle(fontSize: 14, color: Color(0xFF55555B))),
+                _buildPolicyLink(switchLanguageState, local.signUpPrivacyPolicy, colorScheme, local),
               ],
             ),
           ),
@@ -262,83 +94,42 @@ class _RegisterPageState extends State<SignUpPage> {
     );
   }
 
-  Widget _buildPolicyLink(String title) {
+  Widget _buildPolicyLink(
+    SwitchLanguageState switchLanguageState,
+    String title,
+    ColorScheme colorScheme,
+    AppLocalizations local,
+  ) {
+    final isEnglish = switchLanguageState.locale.languageCode == 'en';
+
     return GestureDetector(
       onTap: () {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('$title page is not configured yet.')),
+          SnackBar(
+            content: Text(
+              isEnglish
+                  ? '$title ${local.signUpNotConfiguredYet}.'
+                  : '${local.page} $title ${local.signUpNotConfiguredYet}.',
+            ),
+          ),
         );
       },
       child: Text(
         title,
-        style: const TextStyle(
-          fontSize: 14,
-          color: _primaryColor,
-          fontWeight: FontWeight.w500,
-        ),
+        style: TextStyle(fontSize: 14, color: colorScheme.primary, fontWeight: FontWeight.w500),
       ),
-    );
-  }
-
-  Widget _buildCreateAccountButton(bool isLoading) {
-    return SizedBox(
-      width: double.infinity,
-      height: 58,
-      child: ElevatedButton(
-        onPressed: isLoading ? null : _register,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: _primaryColor,
-          foregroundColor: Colors.white,
-          disabledBackgroundColor: _primaryColor.withValues(alpha: 0.6),
-          elevation: 3,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-        ),
-        child: isLoading
-            ? const SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(
-                  color: Colors.white,
-                  strokeWidth: 2.5,
-                ),
-              )
-            : const Text(
-                'Create Account',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-              ),
-      ),
-    );
-  }
-
-  Widget _buildFooter() {
-    return Wrap(
-      alignment: WrapAlignment.center,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        const Text(
-          'Already have an account?',
-          style: TextStyle(fontSize: 16, color: Color(0xFF55555B)),
-        ),
-        TextButton(
-          onPressed: () => context.pop(),
-          style: TextButton.styleFrom(foregroundColor: _primaryColor),
-          child: const Text(
-            'Sign In',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-          ),
-        ),
-      ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final local = AppLocalizations.of(context)!;
+
     return BlocConsumer<AuthBloc, AuthState>(
       listenWhen: (previous, current) =>
-          previous.errorMessage != current.errorMessage ||
-          previous.successMessage != current.successMessage,
+          previous.errorMessage != current.errorMessage || previous.successMessage != current.successMessage,
       listener: (context, state) {
         final message = state.errorMessage ?? state.successMessage;
 
@@ -346,188 +137,231 @@ class _RegisterPageState extends State<SignUpPage> {
 
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(message),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
+          ..showSnackBar(SnackBar(content: Text(message), behavior: SnackBarBehavior.floating));
       },
       builder: (context, state) {
         final isLoading = state.operation == AuthOperation.signingUp;
 
-        return Scaffold(
-          backgroundColor: _backgroundColor,
-          body: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 16,
-                  ),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight - 32,
+        return BlocBuilder<SwitchLanguageCubit, SwitchLanguageState>(
+          builder: (context, switchLanguageState) {
+            final isEnglish = switchLanguageState.locale.languageCode == 'en';
+
+            return Scaffold(
+              backgroundColor: colorScheme.surface,
+              appBar: AppBar(
+                leading: IconButton(
+                  padding: const EdgeInsets.only(left: 10),
+                  onPressed: () => context.pop(),
+                  icon: const Icon(Icons.arrow_back_rounded, size: 30),
+                ),
+                centerTitle: true,
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.circle, color: colorScheme.primary, size: 13),
+                    const SizedBox(width: 10),
+                    Text(local.appTitleShort, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500)),
+                  ],
+                ),
+                actions: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: SwitchLanguagePills(
+                      isSelected: [isEnglish, !isEnglish],
+                      onPressed: (index) {
+                        final locale = index == 0 ? const Locale('en') : const Locale('ms');
+                        context.read<SwitchLanguageCubit>().switchLanguage(locale);
+                      },
+                      children: [
+                        Assets.images.enLanguange.image(width: 27, height: 13),
+                        Assets.images.msLanguange.image(width: 27, height: 13),
+                      ],
                     ),
-                    child: Center(
+                  ),
+                ],
+              ),
+              body: SafeArea(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    return SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 520),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _buildBrand(),
+                        constraints: BoxConstraints(minHeight: constraints.maxHeight - 32),
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 520),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  local.signUpCreateAccount,
+                                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, letterSpacing: -1.2),
+                                ),
 
-                            const SizedBox(height: 44),
+                                const SizedBox(height: 10),
 
-                            const Text(
-                              'Create Account',
-                              style: TextStyle(
-                                fontSize: 38,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: -1.2,
-                                color: _navyColor,
-                              ),
-                            ),
+                                Text(local.signUpDesc, style: TextStyle(fontSize: 15)),
 
-                            const SizedBox(height: 10),
+                                const SizedBox(height: 20),
 
-                            const Text(
-                              'Start managing your bills and expenses smarter',
-                              style: TextStyle(
-                                fontSize: 17,
-                                color: Color(0xFF55555B),
-                              ),
-                            ),
+                                Container(
+                                  padding: const EdgeInsets.all(24),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(24),
+                                    border: Border.all(color: theme.colorScheme.outlineVariant),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.04),
+                                        blurRadius: 16,
+                                        offset: const Offset(0, 6),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Form(
+                                    key: _formKey,
+                                    child: AutofillGroup(
+                                      child: Column(
+                                        spacing: 25,
+                                        children: [
+                                          InputHelper(
+                                            label: local.signUpFullName,
+                                            hintText: 'Alex Morgan',
+                                            controller: _nameController,
+                                            autofillHints: const [AutofillHints.name],
+                                            textInputAction: TextInputAction.next,
+                                            prefixIcon: Icons.person_outline_rounded,
+                                            validator: (value) {
+                                              if (value == null || value.trim().isEmpty) {
+                                                return '${local.signUpPleaseFullName}.';
+                                              }
+                                              return null;
+                                            },
+                                          ),
 
-                            const SizedBox(height: 44),
+                                          InputHelper(
+                                            label: local.emailAddress,
+                                            hintText: local.exampleEmailAddress,
+                                            controller: _emailController,
+                                            autofillHints: const [AutofillHints.email],
+                                            keyboardType: TextInputType.emailAddress,
+                                            textInputAction: TextInputAction.next,
+                                            prefixIcon: Icons.mail_outline_rounded,
+                                            validator: (value) {
+                                              final email = value?.trim() ?? '';
 
-                            Form(
-                              key: _formKey,
-                              child: AutofillGroup(
-                                child: Column(
+                                              if (email.isEmpty) {
+                                                return '${local.enteryouremailaddress}.';
+                                              }
+
+                                              if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+                                                return '${local.entervalidemailaddress}.';
+                                              }
+
+                                              return null;
+                                            },
+                                          ),
+
+                                          InputHelper(
+                                            label: local.password,
+                                            hintText: local.signUpCreatestrongpassword,
+                                            controller: _passwordController,
+                                            obscureText: !_isPasswordVisible,
+                                            textInputAction: TextInputAction.next,
+                                            prefixIcon: Icons.lock_outline_rounded,
+                                            autofillHints: const [AutofillHints.password],
+                                            suffixIcon: IconButton(
+                                              onPressed: () {
+                                                setState(() {
+                                                  _isPasswordVisible = !_isPasswordVisible;
+                                                });
+                                              },
+                                              icon: Icon(
+                                                _isPasswordVisible
+                                                    ? Icons.visibility_outlined
+                                                    : Icons.visibility_off_outlined,
+                                                color: const Color(0xFF77777D),
+                                              ),
+                                            ),
+                                            validator: (value) {
+                                              if (value == null || value.isEmpty) {
+                                                return '${local.signUpPleaseenterapassword}.';
+                                              }
+
+                                              if (value.length < 8) {
+                                                return '${local.signUpPasswordatleastcharacters}.';
+                                              }
+
+                                              return null;
+                                            },
+                                          ),
+
+                                          InputHelper(
+                                            label: local.signUpConfirmPassword,
+                                            hintText: local.signUpReenterpassword,
+                                            controller: _confirmPasswordController,
+                                            obscureText: !_isConfirmPasswordVisible,
+                                            prefixIcon: Icons.lock_outline_rounded,
+                                            textInputAction: TextInputAction.done,
+                                            autofillHints: const [AutofillHints.password],
+                                            suffixIcon: IconButton(
+                                              onPressed: () {
+                                                setState(() {
+                                                  _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
+                                                });
+                                              },
+                                              icon: Icon(
+                                                _isConfirmPasswordVisible
+                                                    ? Icons.visibility_outlined
+                                                    : Icons.visibility_off_outlined,
+                                                color: const Color(0xFF77777D),
+                                              ),
+                                            ),
+                                            validator: (value) {
+                                              if (value == null || value.isEmpty) {
+                                                return '${local.signUpConfirmyourpassword}.';
+                                              }
+
+                                              if (value != _passwordController.text) {
+                                                return '${local.signUpPasswordsdonotmatch}.';
+                                              }
+
+                                              return null;
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 15),
+
+                                _buildTermsCheckbox(colorScheme, local, switchLanguageState),
+
+                                const SizedBox(height: 15),
+
+                                SubmitButton(
+                                  onPressed: isLoading ? null : () => _register(local),
+
+                                  isLoading: isLoading,
                                   children: [
-                                    _buildField(
-                                      label: 'Full Name',
-                                      hint: 'Alex Morgan',
-                                      icon: Icons.person_outline_rounded,
-                                      controller: _nameController,
-                                      autofillHints: const [AutofillHints.name],
-                                      validator: (value) {
-                                        if (value == null ||
-                                            value.trim().isEmpty) {
-                                          return 'Please enter your full name.';
-                                        }
-                                        return null;
-                                      },
+                                    Text(
+                                      local.signUpCreateAccount,
+                                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                                     ),
-
-                                    const SizedBox(height: 26),
-
-                                    _buildField(
-                                      label: 'Email Address',
-                                      hint: 'alex.morgan@example.com',
-                                      icon: Icons.mail_outline_rounded,
-                                      controller: _emailController,
-                                      keyboardType: TextInputType.emailAddress,
-                                      autofillHints: const [
-                                        AutofillHints.email,
-                                      ],
-                                      validator: _validateEmail,
-                                    ),
-
-                                    const SizedBox(height: 26),
-
-                                    _buildField(
-                                      label: 'Phone Number',
-                                      hint: '+60 12-345 6789',
-                                      icon: Icons.phone_outlined,
-                                      controller: _phoneController,
-                                      keyboardType: TextInputType.phone,
-                                      autofillHints: const [
-                                        AutofillHints.telephoneNumber,
-                                      ],
-                                      validator: (value) {
-                                        if (value == null ||
-                                            value.trim().isEmpty) {
-                                          return 'Please enter your phone number.';
-                                        }
-                                        if (value.trim().length < 8) {
-                                          return 'Please enter a valid phone number.';
-                                        }
-                                        return null;
-                                      },
-                                    ),
-
-                                    const SizedBox(height: 26),
-
-                                    _buildPasswordField(
-                                      label: 'Password',
-                                      hint: 'Create a strong password',
-                                      controller: _passwordController,
-                                      isVisible: _isPasswordVisible,
-                                      onVisibilityChanged: () {
-                                        setState(() {
-                                          _isPasswordVisible =
-                                              !_isPasswordVisible;
-                                        });
-                                      },
-                                      validator: _validatePassword,
-                                    ),
-
-                                    const SizedBox(height: 26),
-
-                                    _buildPasswordField(
-                                      label: 'Confirm Password',
-                                      hint: 'Re-enter your password',
-                                      controller: _confirmPasswordController,
-                                      isVisible: _isConfirmPasswordVisible,
-                                      onVisibilityChanged: () {
-                                        setState(() {
-                                          _isConfirmPasswordVisible =
-                                              !_isConfirmPasswordVisible;
-                                        });
-                                      },
-                                      textInputAction: TextInputAction.done,
-                                      validator: (value) {
-                                        if (value == null || value.isEmpty) {
-                                          return 'Please confirm your password.';
-                                        }
-
-                                        if (value != _passwordController.text) {
-                                          return 'Passwords do not match.';
-                                        }
-
-                                        return null;
-                                      },
-                                    ),
-
-                                    const SizedBox(height: 20),
-
-                                    _buildTermsCheckbox(),
-
-                                    const SizedBox(height: 28),
-
-                                    _buildCreateAccountButton(isLoading),
                                   ],
                                 ),
-                              ),
+                              ],
                             ),
-
-                            const SizedBox(height: 56),
-
-                            Center(child: _buildFooter()),
-
-                            const SizedBox(height: 16),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
+                    );
+                  },
+                ),
+              ),
+            );
+          },
         );
       },
     );

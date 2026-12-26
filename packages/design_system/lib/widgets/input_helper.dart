@@ -25,7 +25,7 @@ class InputHelper extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType,
     required this.textInputAction,
-    required this.autofillHints,
+    this.autofillHints,
     this.readOnly = false,
     this.onFieldSubmitted,
     required this.hintText,
@@ -39,30 +39,12 @@ class InputHelper extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(20),
-      borderSide: BorderSide(color: colorScheme.outlineVariant),
-    );
-
-    final focusedBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(20),
-      borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
-    );
-
-    final errorBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(20),
-      borderSide: BorderSide(color: colorScheme.error),
-    );
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: theme.textTheme.bodyLarge?.copyWith(
-            fontWeight: FontWeight.w500,
-            color: colorScheme.onTertiaryFixed,
-          ),
+          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500, color: colorScheme.onTertiaryFixed),
         ),
 
         const SizedBox(height: 12),
@@ -76,9 +58,7 @@ class InputHelper extends StatelessWidget {
           autocorrect: false,
           readOnly: readOnly,
           onFieldSubmitted: onFieldSubmitted,
-          style: theme.textTheme.bodyLarge?.copyWith(
-            color: DuitLogColors.onSurface,
-          ),
+          style: theme.textTheme.bodyLarge?.copyWith(color: DuitLogColors.onSurface),
           onTapOutside: (_) => FocusScope.of(context).unfocus(),
           showCursor: !readOnly,
           enableInteractiveSelection: !readOnly,
@@ -87,26 +67,29 @@ class InputHelper extends StatelessWidget {
           selectionHeightStyle: BoxHeightStyle.tight,
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: theme.textTheme.bodyLarge?.copyWith(
-              color: colorScheme.onTertiaryFixed,
-            ),
-            prefixIcon: Icon(
-              prefixIcon,
-              color: colorScheme.onTertiaryFixed,
-              size: 23,
-            ),
+            hintStyle: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onTertiaryFixed),
+            prefixIcon: Icon(prefixIcon, color: colorScheme.onTertiaryFixed, size: 23),
             suffixIcon: suffixIcon,
             filled: false,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 20,
+            contentPadding: const EdgeInsets.all(20),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(18),
+              borderSide: BorderSide(color: colorScheme.outlineVariant),
             ),
-            border: border,
-            enabledBorder: border,
-            focusedBorder: focusedBorder,
-            errorBorder: errorBorder,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(18),
+              borderSide: BorderSide(color: colorScheme.outlineVariant),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(18),
+              borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(18),
+              borderSide: BorderSide(color: colorScheme.error),
+            ),
             focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(18),
               borderSide: BorderSide(color: colorScheme.error, width: 1.5),
             ),
           ),

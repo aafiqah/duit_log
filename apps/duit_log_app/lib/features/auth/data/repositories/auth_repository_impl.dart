@@ -29,8 +29,8 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<AuthUser?> signUp({required String fullName, required String email, required String phoneNumber, required String password}) {
-    return _remoteDataSource.signUp(fullName: fullName, email: email, phoneNumber: phoneNumber, password: password);
+  Future<AuthUser?> signUp({required String fullName, required String email, required String password}) {
+    return _remoteDataSource.signUp(fullName: fullName, email: email, password: password);
   }
 
   @override
