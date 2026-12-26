@@ -223,22 +223,22 @@ class _LoginPageState extends State<SignInPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               InputHelper(
-                label: local.signInEmailAddress,
+                label: local.emailAddress,
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
-                hintText: local.signInExampleEmailAddress,
+                hintText: local.exampleEmailAddress,
                 prefixIcon: Icons.mail_outline_rounded,
                 validator: (value) {
                   final email = value?.trim() ?? '';
 
                   if (email.isEmpty) {
-                    return local.signInEnteryouremailaddress;
+                    return '${local.enteryouremailaddress}.';
                   }
 
                   if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
-                    return local.signInEntervalidemailaddress;
+                    return '${local.entervalidemailaddress}.';
                   }
 
                   return null;
@@ -248,7 +248,7 @@ class _LoginPageState extends State<SignInPage> {
               const SizedBox(height: 28),
 
               InputHelper(
-                label: local.signInPassword,
+                label: local.password,
                 controller: _passwordController,
                 obscureText: !_isPasswordVisible,
                 textInputAction: TextInputAction.done,
@@ -266,7 +266,7 @@ class _LoginPageState extends State<SignInPage> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return local.signInPleaseenteryourpassword;
+                    return '${local.signInPleaseenteryourpassword}.';
                   }
 
                   return null;
