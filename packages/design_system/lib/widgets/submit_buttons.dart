@@ -2,12 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../index.dart';
 
-class SubmitButton extends StatelessWidget {
+class SubmitButtons extends StatelessWidget {
   final void Function()? onPressed;
   final bool isLoading;
   final List<Widget> children;
 
-  const SubmitButton({
+  const SubmitButtons({
     super.key,
     required this.onPressed,
     required this.isLoading,

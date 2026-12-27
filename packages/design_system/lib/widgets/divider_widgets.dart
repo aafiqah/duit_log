@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-class DividerWidget extends StatelessWidget {
+class DividerWidgets extends StatelessWidget {
   final ThemeData theme;
   final bool hasTitle;
   final String? title;
 
-  const DividerWidget({
+  const DividerWidgets({
     super.key,
     required this.theme,
     required this.hasTitle,

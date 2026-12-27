@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../index.dart';
 
-class InputHelper extends StatelessWidget {
+class InputHelpers extends StatelessWidget {
   final String label;
   final TextEditingController controller;
   final bool obscureText;
@@ -18,7 +18,7 @@ class InputHelper extends StatelessWidget {
   final Widget? suffixIcon;
   final FormFieldValidator<String>? validator;
 
-  const InputHelper({
+  const InputHelpers({
     super.key,
     required this.label,
     required this.controller,

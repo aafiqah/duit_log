@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class OutlineButton extends StatelessWidget {
+class OutlineButtons extends StatelessWidget {
   final VoidCallback? onPressed;
   final Widget child;
   final Widget? icon;
@@ -9,7 +9,7 @@ class OutlineButton extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final bool expand;
 
-  const OutlineButton({
+  const OutlineButtons({
     super.key,
     required this.onPressed,
     required this.child,
@@ -19,7 +19,7 @@ class OutlineButton extends StatelessWidget {
     this.expand = false,
   }) : icon = null;
 
-  const OutlineButton.icon({
+  const OutlineButtons.icon({
     super.key,
     required this.onPressed,
     required Widget this.icon,

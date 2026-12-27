@@ -154,7 +154,7 @@ class _RegisterPageState extends State<SignUpPage> {
           builder: (context, switchLanguageState) {
             return Scaffold(
               backgroundColor: colorScheme.surface,
-              appBar: AppbarWidget(
+              appBar: AppbarWidgets(
                 hasBackButton: true,
                 hasNotification: false,
                 hasSwitchLanguange: true,
@@ -212,7 +212,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                       child: Column(
                                         spacing: 25,
                                         children: [
-                                          InputHelper(
+                                          InputHelpers(
                                             label: local.signUpFullName,
                                             hintText: 'Alex Morgan',
                                             controller: _nameController,
@@ -227,7 +227,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                             },
                                           ),
 
-                                          InputHelper(
+                                          InputHelpers(
                                             label: local.emailAddress,
                                             hintText: local.exampleEmailAddress,
                                             controller: _emailController,
@@ -250,7 +250,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                             },
                                           ),
 
-                                          InputHelper(
+                                          InputHelpers(
                                             label: local.password,
                                             hintText: local.signUpCreatestrongpassword,
                                             controller: _passwordController,
@@ -284,7 +284,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                             },
                                           ),
 
-                                          InputHelper(
+                                          InputHelpers(
                                             label: local.signUpConfirmPassword,
                                             hintText: local.signUpReenterpassword,
                                             controller: _confirmPasswordController,
@@ -328,7 +328,7 @@ class _RegisterPageState extends State<SignUpPage> {
 
                                 const SizedBox(height: 15),
 
-                                SubmitButton(
+                                SubmitButtons(
                                   onPressed: isLoading ? null : () => _register(local),
 
                                   isLoading: isLoading,

@@ -7,7 +7,7 @@ import '../index.dart';
 
 import 'package:go_router/go_router.dart';
 
-class AppbarWidget extends StatelessWidget implements PreferredSizeWidget {
+class AppbarWidgets extends StatelessWidget implements PreferredSizeWidget {
   final Widget? leading;
   final bool hasBackButton;
   final bool hasNotification;
@@ -15,7 +15,7 @@ class AppbarWidget extends StatelessWidget implements PreferredSizeWidget {
   final Widget? title;
   final bool? centerTitle;
 
-  const AppbarWidget({
+  const AppbarWidgets({
     super.key,
     this.leading,
     required this.hasBackButton,

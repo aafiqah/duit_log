@@ -222,7 +222,7 @@ class _LoginPageState extends State<SignInPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              InputHelper(
+              InputHelpers(
                 label: local.emailAddress,
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -247,7 +247,7 @@ class _LoginPageState extends State<SignInPage> {
 
               const SizedBox(height: 28),
 
-              InputHelper(
+              InputHelpers(
                 label: local.password,
                 controller: _passwordController,
                 obscureText: !_isPasswordVisible,
@@ -292,7 +292,7 @@ class _LoginPageState extends State<SignInPage> {
 
               const SizedBox(height: 12),
 
-              SubmitButton(
+              SubmitButtons(
                 onPressed: isLoading ? null : _signIn,
 
                 isLoading: isLoading,
@@ -305,7 +305,7 @@ class _LoginPageState extends State<SignInPage> {
 
               const SizedBox(height: 32),
 
-              DividerWidget(theme: theme, hasTitle: true, title: local.signInOrcontinuewith),
+              DividerWidgets(theme: theme, hasTitle: true, title: local.signInOrcontinuewith),
 
               const SizedBox(height: 28),
 
@@ -328,7 +328,7 @@ class _LoginPageState extends State<SignInPage> {
     return Row(
       children: [
         Expanded(
-          child: OutlineButton.icon(
+          child: OutlineButtons.icon(
             onPressed: () => _showComingSoon(local.signInfaceId, switchLanguageState),
             icon: Icon(Icons.fingerprint_rounded, color: theme.colorScheme.secondary, size: 25),
             label: Text(local.signInfaceId),
@@ -336,7 +336,7 @@ class _LoginPageState extends State<SignInPage> {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: OutlineButton(
+          child: OutlineButtons(
             onPressed: () => _showComingSoon(local.signIngoogle, switchLanguageState),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,

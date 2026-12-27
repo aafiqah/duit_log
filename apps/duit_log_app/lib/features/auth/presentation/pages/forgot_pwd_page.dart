@@ -61,7 +61,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       },
       builder: (context, state) {
         return Scaffold(
-          appBar: AppbarWidget(
+          appBar: AppbarWidgets(
             hasBackButton: true,
             hasNotification: false,
             hasSwitchLanguange: true,
@@ -139,7 +139,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         
                     const SizedBox(height: 28),
         
-                    SubmitButton(
+                    SubmitButtons(
                       onPressed: state.operation == AuthOperation.resettingPassword ? null : _submit,
         
                       isLoading: state.operation == AuthOperation.resettingPassword,
