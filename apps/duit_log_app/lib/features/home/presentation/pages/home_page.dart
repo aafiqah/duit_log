@@ -18,7 +18,7 @@ class HomePage extends StatelessWidget {
     final local = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppbarWidget(
+      appBar: AppbarWidgets(
         hasBackButton: false,
         hasNotification: true,
         hasSwitchLanguange: true,
