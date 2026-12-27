@@ -27,7 +27,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
     if (!_formKey.currentState!.validate()) return;
 
-    context.read<AuthBloc>().add(AuthEvent.passwordResetRequested(email: _emailController.text.trim()));
+    context.read<AuthBloc>().add(
+      AuthEvent.passwordResetRequested(email: _emailController.text.trim()),
+    );
   }
 
   @override
@@ -38,7 +40,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
     return BlocConsumer<AuthBloc, AuthState>(
       listenWhen: (previous, current) =>
-          previous.errorMessage != current.errorMessage || previous.successMessage != current.successMessage,
+          previous.errorMessage != current.errorMessage ||
+          previous.successMessage != current.successMessage,
       listener: (context, state) {
         final message = state.errorMessage ?? state.successMessage;
 
@@ -85,32 +88,41 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                             color: colorScheme.primaryContainer,
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: Icon(Icons.lock_reset_rounded, size: 32, color: colorScheme.surface),
+                          child: Icon(
+                            Icons.lock_reset_rounded,
+                            size: 32,
+                            color: colorScheme.surface,
+                          ),
                         ),
-        
+
                         Text(
                           '${local.forgotPassword}?',
-                          style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+                          style: theme.textTheme.headlineMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),
-        
+
                     const SizedBox(height: 12),
-        
+
                     Text(
                       '${local.forgotPasswordDesc}.',
-                      style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant, height: 1.6),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                        height: 1.6,
+                      ),
                     ),
-        
+
                     const SizedBox(height: 36),
-        
+
                     Text(
                       local.emailAddress,
                       style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
                     ),
-        
+
                     const SizedBox(height: 10),
-        
+
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -126,29 +138,45 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                         if (value == null || value.trim().isEmpty) {
                           return '${local.enteryouremailaddress}.';
                         }
-        
+
                         final emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-        
+
                         if (!emailRegex.hasMatch(value.trim())) {
                           return '${local.entervalidemailaddress}.';
                         }
-        
+
                         return null;
                       },
                     ),
-        
-                    const SizedBox(height: 28),
-        
-                    SubmitButtons(
-                      onPressed: state.operation == AuthOperation.resettingPassword ? null : _submit,
-        
-                      isLoading: state.operation == AuthOperation.resettingPassword,
-                      children: [
-                        Text(local.forgotPasswordSendrResetLink, style: TextStyle(fontWeight: FontWeight.w600)),
-                      ],
-                    ),
                   ],
                 ),
+              ),
+            ),
+          ),
+          bottomNavigationBar: SafeArea(
+            top: false,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surface.withValues(alpha: .97),
+                boxShadow: [
+                  BoxShadow(
+                    color: theme.colorScheme.primary.withValues(alpha: .08),
+                    blurRadius: 14,
+                    offset: const Offset(0, -3),
+                  ),
+                ],
+              ),
+              child: SubmitButtons(
+                onPressed: state.operation == AuthOperation.resettingPassword ? null : _submit,
+
+                isLoading: state.operation == AuthOperation.resettingPassword,
+                children: [
+                  Text(
+                    local.forgotPasswordSendrResetLink,
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ],
               ),
             ),
           ),

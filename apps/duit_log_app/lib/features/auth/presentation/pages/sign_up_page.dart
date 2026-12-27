@@ -1,6 +1,7 @@
 import 'package:design_system/index.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../l10n/index.dart';
 import '../../index.dart';
 import '../cubit/index.dart';
@@ -59,7 +60,11 @@ class _RegisterPageState extends State<SignUpPage> {
     );
   }
 
-  Widget _buildTermsCheckbox(ColorScheme colorScheme, AppLocalizations local, SwitchLanguageState switchLanguageState) {
+  Widget _buildTermsCheckbox(
+    ColorScheme colorScheme,
+    AppLocalizations local,
+    SwitchLanguageState switchLanguageState,
+  ) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -79,10 +84,23 @@ class _RegisterPageState extends State<SignUpPage> {
             padding: const EdgeInsets.only(top: 11),
             child: Wrap(
               children: [
-                Text('${local.signUpAgreeTo} ', style: TextStyle(fontSize: 14, color: Color(0xFF55555B))),
-                _buildPolicyLink(switchLanguageState, local.signUpTermofService, colorScheme, local),
+                Text(
+                  '${local.signUpAgreeTo} ',
+                  style: TextStyle(fontSize: 14, color: Color(0xFF55555B)),
+                ),
+                _buildPolicyLink(
+                  switchLanguageState,
+                  local.signUpTermofService,
+                  colorScheme,
+                  local,
+                ),
                 Text(' ${local.and} ', style: TextStyle(fontSize: 14, color: Color(0xFF55555B))),
-                _buildPolicyLink(switchLanguageState, local.signUpPrivacyPolicy, colorScheme, local),
+                _buildPolicyLink(
+                  switchLanguageState,
+                  local.signUpPrivacyPolicy,
+                  colorScheme,
+                  local,
+                ),
               ],
             ),
           ),
@@ -126,7 +144,8 @@ class _RegisterPageState extends State<SignUpPage> {
 
     return BlocConsumer<AuthBloc, AuthState>(
       listenWhen: (previous, current) =>
-          previous.errorMessage != current.errorMessage || previous.successMessage != current.successMessage,
+          previous.errorMessage != current.errorMessage ||
+          previous.successMessage != current.successMessage,
       listener: (context, state) {
         final message = state.errorMessage ?? state.successMessage;
 
@@ -164,7 +183,10 @@ class _RegisterPageState extends State<SignUpPage> {
                   children: [
                     Icon(Icons.circle, color: colorScheme.primary, size: 13),
                     const SizedBox(width: 10),
-                    Text(local.appTitleShort, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500)),
+                    Text(
+                      local.appTitleShort,
+                      style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
+                    ),
                   ],
                 ),
               ),
@@ -183,7 +205,11 @@ class _RegisterPageState extends State<SignUpPage> {
                               children: [
                                 Text(
                                   local.signUpCreateAccount,
-                                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, letterSpacing: -1.2),
+                                  style: TextStyle(
+                                    fontSize: 32,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: -1.2,
+                                  ),
                                 ),
 
                                 const SizedBox(height: 10),
@@ -242,7 +268,8 @@ class _RegisterPageState extends State<SignUpPage> {
                                                 return '${local.enteryouremailaddress}.';
                                               }
 
-                                              if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+                                              if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                                                  .hasMatch(email)) {
                                                 return '${local.entervalidemailaddress}.';
                                               }
 
@@ -295,7 +322,8 @@ class _RegisterPageState extends State<SignUpPage> {
                                             suffixIcon: IconButton(
                                               onPressed: () {
                                                 setState(() {
-                                                  _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
+                                                  _isConfirmPasswordVisible =
+                                                      !_isConfirmPasswordVisible;
                                                 });
                                               },
                                               icon: Icon(
@@ -325,20 +353,6 @@ class _RegisterPageState extends State<SignUpPage> {
                                 const SizedBox(height: 15),
 
                                 _buildTermsCheckbox(colorScheme, local, switchLanguageState),
-
-                                const SizedBox(height: 15),
-
-                                SubmitButtons(
-                                  onPressed: isLoading ? null : () => _register(local),
-
-                                  isLoading: isLoading,
-                                  children: [
-                                    Text(
-                                      local.signUpCreateAccount,
-                                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                                    ),
-                                  ],
-                                ),
                               ],
                             ),
                           ),
@@ -346,6 +360,32 @@ class _RegisterPageState extends State<SignUpPage> {
                       ),
                     );
                   },
+                ),
+              ),
+              bottomNavigationBar: SafeArea(
+                top: false,
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surface.withValues(alpha: .97),
+                    boxShadow: [
+                      BoxShadow(
+                        color: theme.colorScheme.primary.withValues(alpha: .08),
+                        blurRadius: 14,
+                        offset: const Offset(0, -3),
+                      ),
+                    ],
+                  ),
+                  child: SubmitButtons(
+                    onPressed: isLoading ? null : () => _register(local),
+                    isLoading: isLoading,
+                    children: [
+                      Text(
+                        local.signUpCreateAccount,
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
