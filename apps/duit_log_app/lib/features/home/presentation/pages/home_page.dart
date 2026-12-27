@@ -1,6 +1,8 @@
 import 'package:design_system/index.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/index.dart';
 import '../../../../gen/assets.gen.dart';
 import '../../../../l10n/index.dart';
 import '../../index.dart';
@@ -54,7 +56,7 @@ class HomePage extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () => context.pushNamed(HomeRoutes.addBill),
         backgroundColor: colors.secondary,
         foregroundColor: colors.onSecondary,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
