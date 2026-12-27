@@ -23,7 +23,8 @@ abstract final class AppRouter {
 
         final isSplash = location == AuthRoutes.splash;
 
-        final isAuthRoute = location == AuthRoutes.auth || location.startsWith('${AuthRoutes.auth}/');
+        final isAuthRoute =
+            location == AuthRoutes.auth || location.startsWith('${AuthRoutes.auth}/');
 
         // Wait for authentication status.
         if (status == AuthRouterStatus.unknown) {
@@ -40,7 +41,7 @@ abstract final class AppRouter {
         // Authenticated users.
         if (status == AuthRouterStatus.authenticated) {
           if (isSplash || isAuthRoute) {
-            return AuthRoutes.home;
+            return HomeRoutes.home;
           }
         }
 
@@ -52,7 +53,7 @@ abstract final class AppRouter {
         GoRoute(path: AuthRoutes.splash, builder: (context, state) => const SplashPage()),
 
         // Authentication
-       ...buildAuthRoutes(),
+        ...buildAuthRoutes(),
 
         // Main navigation
         StatefulShellRoute.indexedStack(
@@ -62,7 +63,7 @@ abstract final class AppRouter {
           branches: [
             StatefulShellBranch(
               navigatorKey: _rootNavigatorHome,
-              routes: [GoRoute(path: AuthRoutes.home, builder: (context, state) => const HomePage())],
+              routes: [...buildHomeRoutes(rootNavigatorKey: _rootNavigatorKey)],
             ),
           ],
         ),
@@ -77,7 +78,10 @@ abstract final class AppRouter {
               const SizedBox(height: 16),
               const Text('Page not found'),
               const SizedBox(height: 8),
-              Text(state.error?.toString() ?? 'The requested page could not be found.', textAlign: TextAlign.center),
+              Text(
+                state.error?.toString() ?? 'The requested page could not be found.',
+                textAlign: TextAlign.center,
+              ),
             ],
           ),
         ),
