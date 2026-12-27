@@ -1,9 +1,6 @@
 import 'package:design_system/index.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../gen/assets.gen.dart';
 import '../../../../l10n/index.dart';
 import '../../index.dart';
 import '../cubit/index.dart';
@@ -155,16 +152,12 @@ class _RegisterPageState extends State<SignUpPage> {
 
         return BlocBuilder<SwitchLanguageCubit, SwitchLanguageState>(
           builder: (context, switchLanguageState) {
-            final isEnglish = switchLanguageState.locale.languageCode == 'en';
-
             return Scaffold(
               backgroundColor: colorScheme.surface,
-              appBar: AppBar(
-                leading: IconButton(
-                  padding: const EdgeInsets.only(left: 10),
-                  onPressed: () => context.pop(),
-                  icon: const Icon(Icons.arrow_back_rounded, size: 30),
-                ),
+              appBar: AppbarWidget(
+                hasBackButton: true,
+                hasNotification: false,
+                hasSwitchLanguange: true,
                 centerTitle: true,
                 title: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -174,22 +167,6 @@ class _RegisterPageState extends State<SignUpPage> {
                     Text(local.appTitleShort, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500)),
                   ],
                 ),
-                actions: [
-                  Padding(
-                    padding: const EdgeInsets.only(right: 10),
-                    child: SwitchLanguagePills(
-                      isSelected: [isEnglish, !isEnglish],
-                      onPressed: (index) {
-                        final locale = index == 0 ? const Locale('en') : const Locale('ms');
-                        context.read<SwitchLanguageCubit>().switchLanguage(locale);
-                      },
-                      children: [
-                        Assets.images.enLanguange.image(width: 27, height: 13),
-                        Assets.images.msLanguange.image(width: 27, height: 13),
-                      ],
-                    ),
-                  ),
-                ],
               ),
               body: SafeArea(
                 child: LayoutBuilder(
