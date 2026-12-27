@@ -14,6 +14,8 @@ class AppbarWidgets extends StatelessWidget implements PreferredSizeWidget {
   final bool hasSwitchLanguange;
   final Widget? title;
   final bool? centerTitle;
+  final Color? backgroundColor;
+  final Color? surfaceTintColor;
 
   const AppbarWidgets({
     super.key,
@@ -23,6 +25,8 @@ class AppbarWidgets extends StatelessWidget implements PreferredSizeWidget {
     required this.hasSwitchLanguange,
     this.title,
     this.centerTitle,
+    this.backgroundColor,
+    this.surfaceTintColor,
   });
 
   @override
@@ -56,7 +60,9 @@ class AppbarWidgets extends StatelessWidget implements PreferredSizeWidget {
                     decoration: BoxDecoration(
                       color: DuitLogColors.surfaceContainerLow,
                       shape: BoxShape.circle,
-                      border: Border.all(color: DuitLogColors.outlineVariant.withValues(alpha: 0.6)),
+                      border: Border.all(
+                        color: DuitLogColors.outlineVariant.withValues(alpha: 0.6),
+                      ),
                       boxShadow: [
                         BoxShadow(
                           color: DuitLogColors.onTertiaryContainer.withValues(alpha: 0.05),
@@ -103,6 +109,8 @@ class AppbarWidgets extends StatelessWidget implements PreferredSizeWidget {
                 ],
               ),
           ],
+          backgroundColor: backgroundColor,
+          surfaceTintColor: surfaceTintColor,
         );
       },
     );

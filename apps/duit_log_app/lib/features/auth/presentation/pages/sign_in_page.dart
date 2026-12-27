@@ -35,7 +35,10 @@ class _LoginPageState extends State<SignInPage> {
     FocusScope.of(context).unfocus();
 
     context.read<AuthBloc>().add(
-      AuthEvent.signInRequested(email: _emailController.text.trim(), password: _passwordController.text),
+      AuthEvent.signInRequested(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      ),
     );
   }
 
@@ -45,7 +48,9 @@ class _LoginPageState extends State<SignInPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          isEnglish ? '$feature authentication is coming soon.' : 'Pengesahan $feature akan datang tidak lama lagi.',
+          isEnglish
+              ? '$feature authentication is coming soon.'
+              : 'Pengesahan $feature akan datang tidak lama lagi.',
         ),
         behavior: SnackBarBehavior.floating,
       ),
@@ -59,7 +64,8 @@ class _LoginPageState extends State<SignInPage> {
 
     return BlocConsumer<AuthBloc, AuthState>(
       listenWhen: (previous, current) =>
-          previous.errorMessage != current.errorMessage || previous.successMessage != current.successMessage,
+          previous.errorMessage != current.errorMessage ||
+          previous.successMessage != current.successMessage,
       listener: (context, state) {
         final message = state.errorMessage ?? state.successMessage;
 
@@ -74,6 +80,11 @@ class _LoginPageState extends State<SignInPage> {
 
         return Scaffold(
           backgroundColor: theme.colorScheme.surface,
+          appBar: AppbarWidgets(
+            hasBackButton: false,
+            hasNotification: false,
+            hasSwitchLanguange: true,
+          ),
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -94,7 +105,6 @@ class _LoginPageState extends State<SignInPage> {
                                   mainAxisSize: MainAxisSize.min,
                                   spacing: 16,
                                   children: [
-                                    __buildLanguage(switchLanguageState),
                                     _buildBrand(theme, local),
                                     _buildWelcomeHeader(theme, local),
                                     _buildLoginForm(
@@ -107,7 +117,10 @@ class _LoginPageState extends State<SignInPage> {
                                 );
                               },
                             ),
-                            Padding(padding: const EdgeInsets.only(top: 15), child: _buildSignUpFooter(theme, local)),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 15),
+                              child: _buildSignUpFooter(theme, local),
+                            ),
                           ],
                         ),
                       ),
@@ -123,28 +136,6 @@ class _LoginPageState extends State<SignInPage> {
   }
 
   // ---------------------------------------------------------------------------
-  // Switch Language
-  // ---------------------------------------------------------------------------
-  Widget __buildLanguage(SwitchLanguageState switchLanguageState) {
-    final isEnglish = switchLanguageState.locale.languageCode == 'en';
-
-    return Align(
-      alignment: Alignment.centerRight,
-      child: SwitchLanguagePills(
-        isSelected: [isEnglish, !isEnglish],
-        onPressed: (index) {
-          final locale = index == 0 ? const Locale('en') : const Locale('ms');
-          context.read<SwitchLanguageCubit>().switchLanguage(locale);
-        },
-        children: [
-          Assets.images.enLanguange.image(width: 27, height: 13),
-          Assets.images.msLanguange.image(width: 27, height: 13),
-        ],
-      ),
-    );
-  }
-
-  // ---------------------------------------------------------------------------
   // Brand
   // ---------------------------------------------------------------------------
   Widget _buildBrand(ThemeData theme, AppLocalizations local) {
@@ -153,13 +144,20 @@ class _LoginPageState extends State<SignInPage> {
         Container(
           width: 64,
           height: 64,
-          decoration: BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.primaryContainer,
+            borderRadius: BorderRadius.circular(20),
+          ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
             child: Assets.images.appLogo.image(
               fit: BoxFit.contain,
               errorBuilder: (context, error, stackTrace) {
-                return const Icon(Icons.account_balance_wallet_rounded, color: Colors.white, size: 36);
+                return const Icon(
+                  Icons.account_balance_wallet_rounded,
+                  color: Colors.white,
+                  size: 36,
+                );
               },
             ),
           ),
@@ -194,7 +192,10 @@ class _LoginPageState extends State<SignInPage> {
           ),
         ),
         const SizedBox(height: 12),
-        Text(local.signInSignintomanagefinances, style: theme.textTheme.titleMedium?.copyWith(fontSize: 15)),
+        Text(
+          local.signInSignintomanagefinances,
+          style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
+        ),
       ],
     );
   }
@@ -214,7 +215,13 @@ class _LoginPageState extends State<SignInPage> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: theme.colorScheme.outlineVariant),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 16, offset: const Offset(0, 6))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
       child: Form(
         key: _formKey,
@@ -262,7 +269,9 @@ class _LoginPageState extends State<SignInPage> {
                       _isPasswordVisible = !_isPasswordVisible;
                     });
                   },
-                  icon: Icon(_isPasswordVisible ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                  icon: Icon(
+                    _isPasswordVisible ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                  ),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -344,7 +353,11 @@ class _LoginPageState extends State<SignInPage> {
               children: [
                 const Text(
                   'G',
-                  style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold, color: Color(0xFF4285F4)),
+                  style: TextStyle(
+                    fontSize: 23,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF4285F4),
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Text(local.signIngoogle),
