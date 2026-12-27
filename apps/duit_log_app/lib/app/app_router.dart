@@ -65,6 +65,30 @@ abstract final class AppRouter {
               navigatorKey: _rootNavigatorHome,
               routes: [...buildHomeRoutes(rootNavigatorKey: _rootNavigatorKey)],
             ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: TransactionRoutes.transactions,
+                  builder: (context, state) => const TransactionsPage(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: BudgetRoutes.budget,
+                  builder: (context, state) => const BudgetPage(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: ProfileRoutes.profile,
+                  builder: (context, state) => const ProfilePage(),
+                ),
+              ],
+            ),
           ],
         ),
       ],

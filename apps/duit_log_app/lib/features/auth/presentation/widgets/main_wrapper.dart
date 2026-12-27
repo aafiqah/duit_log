@@ -1,13 +1,8 @@
-
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:material_ui/material_ui.dart';
 
 class MainWrapper extends StatelessWidget {
-  const MainWrapper({
-    super.key,
-    required this.navigationShell,
-  });
+  const MainWrapper({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
@@ -18,10 +13,7 @@ class MainWrapper extends StatelessWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) {
-          navigationShell.goBranch(
-            index,
-            initialLocation: index == navigationShell.currentIndex,
-          );
+          navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
         },
         destinations: const [
           NavigationDestination(
@@ -49,4 +41,3 @@ class MainWrapper extends StatelessWidget {
     );
   }
 }
-
