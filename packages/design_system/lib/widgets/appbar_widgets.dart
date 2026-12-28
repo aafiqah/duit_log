@@ -50,7 +50,7 @@ class AppbarWidgets extends StatelessWidget implements PreferredSizeWidget {
           centerTitle: centerTitle,
           title: title,
           actions: [
-            if (hasNotification)
+            if (hasNotification) ...[
               Stack(
                 clipBehavior: Clip.none,
                 children: [
@@ -95,8 +95,9 @@ class AppbarWidgets extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ],
               ),
-            SizedBox(width: 5),
-            if (hasSwitchLanguange)
+              SizedBox(width: 10),
+            ],
+            if (hasSwitchLanguange) ...[
               SwitchLanguagePills(
                 isSelected: [isEnglish, !isEnglish],
                 onPressed: (index) {
@@ -108,6 +109,8 @@ class AppbarWidgets extends StatelessWidget implements PreferredSizeWidget {
                   Assets.images.msLanguange.image(width: 27, height: 13),
                 ],
               ),
+              SizedBox(width: 10),
+            ],
           ],
           backgroundColor: backgroundColor,
           surfaceTintColor: surfaceTintColor,

@@ -20,6 +20,8 @@ class _RegisterPageState extends State<SignUpPage> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+  final _passwordFocusNode = FocusNode();
+  final _confirmPasswordFocusNode = FocusNode();
 
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
@@ -31,6 +33,8 @@ class _RegisterPageState extends State<SignUpPage> {
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
+    _passwordFocusNode.dispose();
+    _confirmPasswordFocusNode.dispose();
     super.dispose();
   }
 
@@ -84,17 +88,14 @@ class _RegisterPageState extends State<SignUpPage> {
             padding: const EdgeInsets.only(top: 11),
             child: Wrap(
               children: [
-                Text(
-                  '${local.signUpAgreeTo} ',
-                  style: TextStyle(fontSize: 14, color: Color(0xFF55555B)),
-                ),
+                Text('${local.signUpAgreeTo} ', style: TextStyle(fontSize: 12)),
                 _buildPolicyLink(
                   switchLanguageState,
                   local.signUpTermofService,
                   colorScheme,
                   local,
                 ),
-                Text(' ${local.and} ', style: TextStyle(fontSize: 14, color: Color(0xFF55555B))),
+                Text(' ${local.and} ', style: TextStyle(fontSize: 12)),
                 _buildPolicyLink(
                   switchLanguageState,
                   local.signUpPrivacyPolicy,
@@ -131,7 +132,7 @@ class _RegisterPageState extends State<SignUpPage> {
       },
       child: Text(
         title,
-        style: TextStyle(fontSize: 14, color: colorScheme.primary, fontWeight: FontWeight.w500),
+        style: TextStyle(fontSize: 12, color: colorScheme.primary, fontWeight: FontWeight.w500),
       ),
     );
   }
@@ -206,7 +207,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                 Text(
                                   local.signUpCreateAccount,
                                   style: TextStyle(
-                                    fontSize: 32,
+                                    fontSize: 28,
                                     fontWeight: FontWeight.bold,
                                     letterSpacing: -1.2,
                                   ),
@@ -214,7 +215,7 @@ class _RegisterPageState extends State<SignUpPage> {
 
                                 const SizedBox(height: 10),
 
-                                Text(local.signUpDesc, style: TextStyle(fontSize: 15)),
+                                Text(local.signUpDesc, style: TextStyle(fontSize: 16)),
 
                                 const SizedBox(height: 20),
 
@@ -236,7 +237,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                     key: _formKey,
                                     child: AutofillGroup(
                                       child: Column(
-                                        spacing: 25,
+                                        spacing: 20,
                                         children: [
                                           InputHelpers(
                                             label: local.signUpFullName,
@@ -281,6 +282,10 @@ class _RegisterPageState extends State<SignUpPage> {
                                             label: local.password,
                                             hintText: local.signUpCreatestrongpassword,
                                             controller: _passwordController,
+                                            focusNode: _passwordFocusNode,
+                                            onFieldSubmitted: (_) {
+                                              _confirmPasswordFocusNode.requestFocus();
+                                            },
                                             obscureText: !_isPasswordVisible,
                                             textInputAction: TextInputAction.next,
                                             prefixIcon: Icons.lock_outline_rounded,
@@ -315,6 +320,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                             label: local.signUpConfirmPassword,
                                             hintText: local.signUpReenterpassword,
                                             controller: _confirmPasswordController,
+                                            focusNode: _confirmPasswordFocusNode,
                                             obscureText: !_isConfirmPasswordVisible,
                                             prefixIcon: Icons.lock_outline_rounded,
                                             textInputAction: TextInputAction.done,
@@ -350,7 +356,7 @@ class _RegisterPageState extends State<SignUpPage> {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(height: 15),
+                                const SizedBox(height: 10),
 
                                 _buildTermsCheckbox(colorScheme, local, switchLanguageState),
                               ],

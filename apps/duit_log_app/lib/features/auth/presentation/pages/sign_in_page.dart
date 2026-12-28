@@ -84,6 +84,38 @@ class _LoginPageState extends State<SignInPage> {
             hasBackButton: false,
             hasNotification: false,
             hasSwitchLanguange: true,
+            centerTitle: true,
+            title: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 10,
+              children: [
+                Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Assets.images.appLogo.image(
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return const Icon(
+                          Icons.account_balance_wallet_rounded,
+                          color: Colors.white,
+                          size: 30,
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                Text(
+                  local.appTitleShort,
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
           ),
           body: SafeArea(
             child: LayoutBuilder(
@@ -105,7 +137,6 @@ class _LoginPageState extends State<SignInPage> {
                                   mainAxisSize: MainAxisSize.min,
                                   spacing: 16,
                                   children: [
-                                    _buildBrand(theme, local),
                                     _buildWelcomeHeader(theme, local),
                                     _buildLoginForm(
                                       theme: theme,
@@ -136,47 +167,6 @@ class _LoginPageState extends State<SignInPage> {
   }
 
   // ---------------------------------------------------------------------------
-  // Brand
-  // ---------------------------------------------------------------------------
-  Widget _buildBrand(ThemeData theme, AppLocalizations local) {
-    return Row(
-      children: [
-        Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(
-            color: theme.colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(20),
-            child: Assets.images.appLogo.image(
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) {
-                return const Icon(
-                  Icons.account_balance_wallet_rounded,
-                  color: Colors.white,
-                  size: 36,
-                );
-              },
-            ),
-          ),
-        ),
-        const SizedBox(width: 16),
-        Text(
-          local.appTitle,
-          style: TextStyle(
-            color: theme.colorScheme.primaryContainer,
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            letterSpacing: -0.8,
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ---------------------------------------------------------------------------
   // Welcome header
   // ---------------------------------------------------------------------------
   Widget _buildWelcomeHeader(ThemeData theme, AppLocalizations local) {
@@ -186,15 +176,15 @@ class _LoginPageState extends State<SignInPage> {
         Text(
           local.signInWelcomeBack,
           style: theme.textTheme.headlineMedium?.copyWith(
-            fontSize: 30,
+            fontSize: 28,
             fontWeight: FontWeight.w600,
             letterSpacing: -1.2,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         Text(
           local.signInSignintomanagefinances,
-          style: theme.textTheme.titleMedium?.copyWith(fontSize: 15),
+          style: theme.textTheme.titleMedium?.copyWith(fontSize: 16),
         ),
       ],
     );
@@ -252,7 +242,7 @@ class _LoginPageState extends State<SignInPage> {
                 },
               ),
 
-              const SizedBox(height: 28),
+              const SizedBox(height: 20),
 
               InputHelpers(
                 label: local.password,
@@ -282,7 +272,7 @@ class _LoginPageState extends State<SignInPage> {
                 },
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
 
               Align(
                 alignment: Alignment.centerRight,
@@ -294,29 +284,29 @@ class _LoginPageState extends State<SignInPage> {
                   ),
                   child: Text(
                     '${local.signInForgotPassword} ?',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
 
               SubmitButtons(
                 onPressed: isLoading ? null : _signIn,
 
                 isLoading: isLoading,
                 children: [
-                  Text(local.signIn, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+                  Text(local.signIn, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                   SizedBox(width: 12),
                   Icon(Icons.arrow_forward_rounded, size: 24),
                 ],
               ),
 
-              const SizedBox(height: 32),
+              const SizedBox(height: 30),
 
               DividerWidgets(theme: theme, hasTitle: true, title: local.signInOrcontinuewith),
 
-              const SizedBox(height: 28),
+              const SizedBox(height: 25),
 
               _buildAlternativeSignInButtons(theme, local, switchLanguageState),
             ],
@@ -339,7 +329,7 @@ class _LoginPageState extends State<SignInPage> {
         Expanded(
           child: OutlineButtons.icon(
             onPressed: () => _showComingSoon(local.signInfaceId, switchLanguageState),
-            icon: Icon(Icons.fingerprint_rounded, color: theme.colorScheme.secondary, size: 25),
+            icon: Icon(Icons.fingerprint_rounded, color: theme.colorScheme.secondary, size: 20),
             label: Text(local.signInfaceId),
           ),
         ),
@@ -354,7 +344,7 @@ class _LoginPageState extends State<SignInPage> {
                 const Text(
                   'G',
                   style: TextStyle(
-                    fontSize: 23,
+                    fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF4285F4),
                   ),

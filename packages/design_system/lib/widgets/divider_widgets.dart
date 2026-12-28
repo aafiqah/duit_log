@@ -5,12 +5,7 @@ class DividerWidgets extends StatelessWidget {
   final bool hasTitle;
   final String? title;
 
-  const DividerWidgets({
-    super.key,
-    required this.theme,
-    required this.hasTitle,
-    this.title,
-  });
+  const DividerWidgets({super.key, required this.theme, required this.hasTitle, this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -22,10 +17,7 @@ class DividerWidgets extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
                   title ?? '',
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: theme.colorScheme.outlineVariant,
-                  ),
+                  style: TextStyle(fontSize: 12, color: theme.colorScheme.outlineVariant),
                 ),
               ),
               Expanded(child: Divider(color: theme.colorScheme.outline)),

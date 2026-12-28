@@ -7,6 +7,7 @@ import '../index.dart';
 class InputHelpers extends StatelessWidget {
   final String label;
   final TextEditingController controller;
+  final FocusNode? focusNode;
   final bool obscureText;
   final TextInputType? keyboardType;
   final TextInputAction textInputAction;
@@ -22,6 +23,7 @@ class InputHelpers extends StatelessWidget {
     super.key,
     required this.label,
     required this.controller,
+    this.focusNode,
     this.obscureText = false,
     this.keyboardType,
     required this.textInputAction,
@@ -44,13 +46,18 @@ class InputHelpers extends StatelessWidget {
       children: [
         Text(
           label,
-          style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500, color: colorScheme.onTertiaryFixed),
+          style: theme.textTheme.bodyLarge?.copyWith(
+            fontWeight: FontWeight.w500,
+            color: colorScheme.onTertiaryFixed,
+            fontSize: 14,
+          ),
         ),
 
         const SizedBox(height: 12),
 
         TextFormField(
           controller: controller,
+          focusNode: focusNode,
           obscureText: obscureText,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
@@ -67,11 +74,14 @@ class InputHelpers extends StatelessWidget {
           selectionHeightStyle: BoxHeightStyle.tight,
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onTertiaryFixed),
+            hintStyle: theme.textTheme.bodyLarge?.copyWith(
+              color: colorScheme.onTertiaryFixed,
+              fontSize: 14,
+            ),
             prefixIcon: Icon(prefixIcon, color: colorScheme.onTertiaryFixed, size: 23),
             suffixIcon: suffixIcon,
             filled: false,
-            contentPadding: const EdgeInsets.all(20),
+            contentPadding: const EdgeInsets.all(15),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(18),
               borderSide: BorderSide(color: colorScheme.outlineVariant),
