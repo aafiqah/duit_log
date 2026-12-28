@@ -6,7 +6,8 @@
             "name": "DuitLog (Debug)",
             "cwd": "${workspaceFolder}/apps/duit_log_app",
             "request": "launch",
-            "type": "dart"
+            "type": "dart",
+            "flutterMode": "debug"
         },
         {
             "name": "DuitLog (Profile)",

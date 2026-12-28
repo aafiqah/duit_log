@@ -78,3 +78,14 @@ melos:
         rm -rf ios/Podfile.lock
         rm -rf ~/Library/Developer/Xcode/DerivedData/*
         fvm flutter pub get
+
+    # ANDROID - AAB (Play Store)
+    build:aab:prod:
+      run: cd apps/duit_log_app && fvm flutter build appbundle --debug -t lib/main.dart
+
+    # ANDROID - APK
+    build:apk:prod:debug:
+      run: cd apps/duit_log_app && fvm flutter build apk --debug -t lib/main.dart
+
+    build:apk:prod:
+      run: cd apps/duit_log_app && fvm flutter build apk --release -t lib/main.dart
