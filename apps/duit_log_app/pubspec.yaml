@@ -44,7 +44,7 @@ flutter:
     enable-swift-package-manager: true
 
   assets:
-    - .env
+    - config.env
     - assets/images/
     - assets/icons/
 

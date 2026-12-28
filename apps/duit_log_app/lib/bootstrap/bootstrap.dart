@@ -6,7 +6,7 @@ import 'index.dart';
 Future<void> bootstrap(Future<void> Function() builder) async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await dotenv.load(fileName: '.env');
+  await dotenv.load(fileName: 'config.env');
 
   await setupDependencies();
 
