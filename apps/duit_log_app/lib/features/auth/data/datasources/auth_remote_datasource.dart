@@ -25,14 +25,8 @@ class AuthRemoteDataSource {
     });
   }
 
-  Future<AuthUser?> signIn({
-    required String email,
-    required String password,
-  }) async {
-    final response = await _client.auth.signInWithPassword(
-      email: email,
-      password: password,
-    );
+  Future<AuthUser?> signIn({required String email, required String password}) async {
+    final response = await _client.auth.signInWithPassword(email: email, password: password);
 
     final user = response.user;
 
@@ -49,9 +43,7 @@ class AuthRemoteDataSource {
     final response = await _client.auth.signUp(
       email: email,
       password: password,
-      data: {
-        'full_name': fullName,
-      },
+      data: {'full_name': fullName},
     );
 
     final user = response.user;
@@ -65,7 +57,14 @@ class AuthRemoteDataSource {
     await _client.auth.signOut();
   }
 
+  Future<void> updatePassword({required String password}) async {
+    await _client.auth.updateUser(supabase.UserAttributes(password: password));
+  }
+
   Future<void> resetPassword({required String email}) async {
-    await _client.auth.resetPasswordForEmail(email);
+    await _client.auth.resetPasswordForEmail(
+      email,
+      redirectTo: 'duitlog://login-callback/reset-password',
+    );
   }
 }

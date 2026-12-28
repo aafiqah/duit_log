@@ -46,5 +46,7 @@
   "forgotPasswordDesc":"No worries! Enter the email address associated with your account and we will send you a link to reset your password",
   "forgotPasswordEnteremailaddress":"Enter your email address",
   "forgotPasswordSendrResetLink":"Send Reset Link",
-  "forgotPasswordMessage": "If an account exists for that email, we will send a password reset link"
+  "forgotPasswordMessage": "If an account exists for that email, we will send a password reset link",
+
+  "resetPassword":"Reset Password"
 }

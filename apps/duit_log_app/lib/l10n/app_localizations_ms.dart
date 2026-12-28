@@ -136,4 +136,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get forgotPasswordMessage => 'Jika akaun wujud untuk e-mel tersebut, kami akan menghantar pautan tetapan semula kata laluan';
+
+  @override
+  String get resetPassword => 'Tetapkan Semula Kata Laluan';
 }

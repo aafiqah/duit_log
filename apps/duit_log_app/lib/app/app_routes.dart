@@ -3,6 +3,7 @@ abstract final class AuthRoutes {
   static const auth = '/auth_onboard';
   static const register = 'register-account';
   static const forgotPassword = 'forgot-password';
+  static const resetPassword = '/reset-password';
 }
 
 abstract final class HomeRoutes {

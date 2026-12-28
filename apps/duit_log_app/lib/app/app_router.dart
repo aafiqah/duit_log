@@ -8,9 +8,13 @@ import 'index.dart';
 
 abstract final class AppRouter {
   static final _rootNavigatorKey = GlobalKey<NavigatorState>();
-  static final _rootNavigatorHome = GlobalKey<NavigatorState>(debugLabel: 'shellHome');
+  static final _rootNavigatorHome = GlobalKey<NavigatorState>(
+    debugLabel: 'shellHome',
+  );
 
-  static GoRouter create({required AuthRouterNotifier<AuthState> authNotifier}) {
+  static GoRouter create({
+    required AuthRouterNotifier<AuthState> authNotifier,
+  }) {
     return GoRouter(
       initialLocation: AuthRoutes.splash,
       debugLogDiagnostics: kDebugMode,
@@ -22,18 +26,20 @@ abstract final class AppRouter {
         final location = state.matchedLocation;
 
         final isSplash = location == AuthRoutes.splash;
+        final isResetPassword = location == AuthRoutes.resetPassword;
 
         final isAuthRoute =
-            location == AuthRoutes.auth || location.startsWith('${AuthRoutes.auth}/');
+            location == AuthRoutes.auth ||
+            location.startsWith('${AuthRoutes.auth}/');
 
         // Wait for authentication status.
         if (status == AuthRouterStatus.unknown) {
-          return isSplash ? null : AuthRoutes.splash;
+          return (isSplash || isResetPassword) ? null : AuthRoutes.splash;
         }
 
         // Unauthenticated users.
         if (status == AuthRouterStatus.unauthenticated) {
-          if (isAuthRoute) return null;
+          if (isAuthRoute || isResetPassword) return null;
 
           return AuthRoutes.auth;
         }
@@ -50,10 +56,17 @@ abstract final class AppRouter {
 
       routes: [
         // Splash
-        GoRoute(path: AuthRoutes.splash, builder: (context, state) => const SplashPage()),
+        GoRoute(
+          path: AuthRoutes.splash,
+          builder: (context, state) => const SplashPage(),
+        ),
 
         // Authentication
         ...buildAuthRoutes(),
+        GoRoute(
+          path: AuthRoutes.resetPassword,
+          builder: (context, state) => const ResetPasswordPage(),
+        ),
 
         // Main navigation
         StatefulShellRoute.indexedStack(
@@ -103,7 +116,8 @@ abstract final class AppRouter {
               const Text('Page not found'),
               const SizedBox(height: 8),
               Text(
-                state.error?.toString() ?? 'The requested page could not be found.',
+                state.error?.toString() ??
+                    'The requested page could not be found.',
                 textAlign: TextAlign.center,
               ),
             ],

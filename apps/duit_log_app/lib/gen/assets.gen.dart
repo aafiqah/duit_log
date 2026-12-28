@@ -31,11 +31,11 @@ class $AssetsImagesGen {
 }
 
 abstract final class Assets {
-  static const String aEnv = '.env';
   static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const String config = 'config.env';
 
   /// List of all assets
-  static List<String> get values => [aEnv];
+  static List<String> get values => [config];
 }
 
 class AssetGenImage {

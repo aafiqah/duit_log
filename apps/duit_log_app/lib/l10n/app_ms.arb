@@ -46,5 +46,7 @@
   "forgotPasswordDesc": "Jangan risau! Masukkan alamat e-mel yang dikaitkan dengan akaun anda dan kami akan menghantar pautan untuk menetapkan semula kata laluan anda",
   "forgotPasswordEnteremailaddress": "Masukkan alamat e-mel anda",
   "forgotPasswordSendrResetLink": "Hantar Pautan Tetapan Semula",
-  "forgotPasswordMessage": "Jika akaun wujud untuk e-mel tersebut, kami akan menghantar pautan tetapan semula kata laluan"
+  "forgotPasswordMessage": "Jika akaun wujud untuk e-mel tersebut, kami akan menghantar pautan tetapan semula kata laluan",
+
+  "resetPassword":"Tetapkan Semula Kata Laluan"
 }

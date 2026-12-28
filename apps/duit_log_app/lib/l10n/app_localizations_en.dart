@@ -136,4 +136,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgotPasswordMessage => 'If an account exists for that email, we will send a password reset link';
+
+  @override
+  String get resetPassword => 'Reset Password';
 }

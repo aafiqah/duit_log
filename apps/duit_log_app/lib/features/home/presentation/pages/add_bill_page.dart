@@ -1,4 +1,4 @@
-import 'package:go_router/go_router.dart';
+import 'package:design_system/index.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AddBillPage extends StatefulWidget {
@@ -53,31 +53,24 @@ class _AddBillPageState extends State<AddBillPage> {
     FocusScope.of(context).unfocus();
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(content: Text('Bill details are ready to save.')),
-      );
+      ..showSnackBar(const SnackBar(content: Text('Bill details are ready to save.')));
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final dateLabel = MaterialLocalizations.of(context)
-        .formatMediumDate(_dueDate);
+    final dateLabel = MaterialLocalizations.of(context).formatMediumDate(_dueDate);
 
     return Scaffold(
       backgroundColor: colors.surface,
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: 'Back',
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
-        ),
+      appBar: AppbarWidgets(
+        hasBackButton: true,
+        hasNotification: false,
+        hasSwitchLanguange: true,
         title: Text(
           'Add Bill',
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
         centerTitle: true,
         backgroundColor: colors.surface,
@@ -96,20 +89,15 @@ class _AddBillPageState extends State<AddBillPage> {
                   TextFormField(
                     controller: _nameController,
                     textCapitalization: TextCapitalization.sentences,
-                    decoration: const InputDecoration(
-                      hintText: 'e.g. Internet & Mobile, Car Loan',
-                    ),
-                    validator: (value) => value == null || value.trim().isEmpty
-                        ? 'Enter a bill name'
-                        : null,
+                    decoration: const InputDecoration(hintText: 'e.g. Internet & Mobile, Car Loan'),
+                    validator: (value) =>
+                        value == null || value.trim().isEmpty ? 'Enter a bill name' : null,
                   ),
                   const SizedBox(height: 20),
                   _FieldLabel('Amount', theme: theme),
                   TextFormField(
                     controller: _amountController,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
                       prefixText: 'RM ',
                       prefixStyle: theme.textTheme.titleMedium?.copyWith(
@@ -120,8 +108,9 @@ class _AddBillPageState extends State<AddBillPage> {
                     ),
                     validator: (value) {
                       final amount = double.tryParse((value ?? '').trim());
-                      if (amount == null || amount <= 0)
+                      if (amount == null || amount <= 0) {
                         return 'Enter an amount greater than RM0.00';
+                      }
                       return null;
                     },
                   ),
@@ -138,9 +127,7 @@ class _AddBillPageState extends State<AddBillPage> {
                       Expanded(child: _FieldLabel('Category', theme: theme)),
                       Text(
                         'Select one',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: colors.onSurfaceVariant,
-                        ),
+                        style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -185,9 +172,7 @@ class _AddBillPageState extends State<AddBillPage> {
                       final selected = _frequency == frequency;
                       return Expanded(
                         child: Padding(
-                          padding: EdgeInsets.only(
-                            right: frequency == _frequencies.last ? 0 : 7,
-                          ),
+                          padding: EdgeInsets.only(right: frequency == _frequencies.last ? 0 : 7),
                           child: _FrequencyButton(
                             label: frequency,
                             selected: selected,
@@ -211,13 +196,9 @@ class _AddBillPageState extends State<AddBillPage> {
                     title: 'Payment reminder',
                     subtitle: 'Notify 3 days before due date',
                     value: _paymentReminder,
-                    onChanged: (value) =>
-                        setState(() => _paymentReminder = value),
+                    onChanged: (value) => setState(() => _paymentReminder = value),
                   ),
-                  Divider(
-                    height: 26,
-                    color: colors.outlineVariant.withValues(alpha: .35),
-                  ),
+                  Divider(height: 26, color: colors.outlineVariant.withValues(alpha: .35)),
                   _SettingRow(
                     icon: Icons.autorenew_rounded,
                     iconBackground: colors.primaryFixed,
@@ -241,9 +222,7 @@ class _AddBillPageState extends State<AddBillPage> {
                       const SizedBox(width: 6),
                       Text(
                         '(Optional)',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: colors.onSurfaceVariant,
-                        ),
+                        style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -277,24 +256,18 @@ class _AddBillPageState extends State<AddBillPage> {
               ),
             ],
           ),
-          child: SizedBox(
-            height: 54,
-            child: FilledButton(
-              onPressed: _saveBill,
-              style: FilledButton.styleFrom(
-                backgroundColor: colors.secondary,
-                foregroundColor: colors.onSecondary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-              child: Text(
+          child: SubmitButtons(
+            onPressed: _saveBill,
+            isLoading: false,
+            children: [
+              Text(
                 'Save Bill',
                 style: theme.textTheme.labelLarge?.copyWith(
                   fontWeight: FontWeight.w700,
+                  color: theme.colorScheme.primaryFixed,
                 ),
               ),
-            ),
+            ],
           ),
         ),
       ),
@@ -342,19 +315,12 @@ class _FieldLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
-    child: Text(
-      text,
-      style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-    ),
+    child: Text(text, style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600)),
   );
 }
 
 class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
-    required this.category,
-    required this.selected,
-    required this.onTap,
-  });
+  const _CategoryChip({required this.category, required this.selected, required this.onTap});
   final _BillCategory category;
   final bool selected;
   final VoidCallback onTap;
@@ -366,9 +332,7 @@ class _CategoryChip extends StatelessWidget {
       color: selected ? colors.secondaryFixed : colors.surfaceContainerLow,
       shape: StadiumBorder(
         side: BorderSide(
-          color: selected
-              ? colors.secondary
-              : colors.outlineVariant.withValues(alpha: .65),
+          color: selected ? colors.secondary : colors.outlineVariant.withValues(alpha: .65),
         ),
       ),
       child: InkWell(
@@ -382,17 +346,13 @@ class _CategoryChip extends StatelessWidget {
               Icon(
                 category.icon,
                 size: 17,
-                color: selected
-                    ? colors.onSecondaryFixedVariant
-                    : colors.onSurfaceVariant,
+                color: selected ? colors.onSecondaryFixedVariant : colors.onSurfaceVariant,
               ),
               const SizedBox(width: 6),
               Text(
                 category.name,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: selected
-                      ? colors.onSecondaryFixedVariant
-                      : colors.onSurfaceVariant,
+                  color: selected ? colors.onSecondaryFixedVariant : colors.onSurfaceVariant,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -405,11 +365,7 @@ class _CategoryChip extends StatelessWidget {
 }
 
 class _FrequencyButton extends StatelessWidget {
-  const _FrequencyButton({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
+  const _FrequencyButton({required this.label, required this.selected, required this.onTap});
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -433,9 +389,7 @@ class _FrequencyButton extends StatelessWidget {
                 child: Text(
                   label,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: selected
-                        ? colors.onSecondary
-                        : colors.onSurfaceVariant,
+                    color: selected ? colors.onSecondary : colors.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -473,10 +427,7 @@ class _SettingRow extends StatelessWidget {
         Container(
           width: 42,
           height: 42,
-          decoration: BoxDecoration(
-            color: iconBackground,
-            borderRadius: BorderRadius.circular(13),
-          ),
+          decoration: BoxDecoration(color: iconBackground, borderRadius: BorderRadius.circular(13)),
           child: Icon(icon, color: iconColor, size: 21),
         ),
         const SizedBox(width: 11),
@@ -484,18 +435,11 @@ class _SettingRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              Text(title, style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600)),
               const SizedBox(height: 2),
               Text(
                 subtitle,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colors.onSurfaceVariant,
-                ),
+                style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
               ),
             ],
           ),

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 
 import '../../../index.dart';
 
@@ -49,7 +50,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   void _onAuthStatusChanged(AuthStatusChanged event, Emitter<AuthState> emit) {
     final user = event.user;
 
-    emit(state.copyWith(status: user == null ? AuthStatus.unauthenticated : AuthStatus.authenticated, user: user));
+    emit(
+      state.copyWith(
+        status: user == null ? AuthStatus.unauthenticated : AuthStatus.authenticated,
+        user: user,
+      ),
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -57,7 +63,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   // ---------------------------------------------------------------------------
 
   Future<void> _onSignInRequested(AuthSignInRequested event, Emitter<AuthState> emit) async {
-    emit(state.copyWith(operation: AuthOperation.signingIn, errorMessage: null, successMessage: null));
+    emit(
+      state.copyWith(operation: AuthOperation.signingIn, errorMessage: null, successMessage: null),
+    );
 
     try {
       await _signIn(email: event.email.trim(), password: event.password);
@@ -83,7 +91,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   // ---------------------------------------------------------------------------
 
   Future<void> _onSignUpRequested(AuthSignUpRequested event, Emitter<AuthState> emit) async {
-    emit(state.copyWith(operation: AuthOperation.signingUp, errorMessage: null, successMessage: null));
+    emit(
+      state.copyWith(operation: AuthOperation.signingUp, errorMessage: null, successMessage: null),
+    );
 
     try {
       await _signUp(fullName: event.fullName, email: event.email.trim(), password: event.password);
@@ -100,7 +110,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           ),
         );
       } else {
-        emit(state.copyWith(status: AuthStatus.authenticated, user: user, operation: AuthOperation.idle));
+        emit(
+          state.copyWith(
+            status: AuthStatus.authenticated,
+            user: user,
+            operation: AuthOperation.idle,
+          ),
+        );
       }
     } catch (error, stackTrace) {
       addError(error, stackTrace);
@@ -114,12 +130,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   // ---------------------------------------------------------------------------
 
   Future<void> _onSignOutRequested(AuthSignOutRequested event, Emitter<AuthState> emit) async {
-    emit(state.copyWith(operation: AuthOperation.signingOut, errorMessage: null, successMessage: null));
+    emit(
+      state.copyWith(operation: AuthOperation.signingOut, errorMessage: null, successMessage: null),
+    );
 
     try {
       await _signOut();
 
-      emit(state.copyWith(status: AuthStatus.unauthenticated, user: null, operation: AuthOperation.idle));
+      emit(
+        state.copyWith(
+          status: AuthStatus.unauthenticated,
+          user: null,
+          operation: AuthOperation.idle,
+        ),
+      );
     } catch (error, stackTrace) {
       addError(error, stackTrace);
 
@@ -131,8 +155,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   // Password reset
   // ---------------------------------------------------------------------------
 
-  Future<void> _onPasswordResetRequested(AuthPasswordResetRequested event, Emitter<AuthState> emit) async {
-    emit(state.copyWith(operation: AuthOperation.resettingPassword, errorMessage: null, successMessage: null));
+  Future<void> _onPasswordResetRequested(
+    AuthPasswordResetRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(
+      state.copyWith(
+        operation: AuthOperation.resettingPassword,
+        errorMessage: null,
+        successMessage: null,
+      ),
+    );
 
     try {
       await _resetPassword(email: event.email.trim());
@@ -155,6 +188,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   // ---------------------------------------------------------------------------
 
   String _mapError(Object error) {
+    if (error is supabase.AuthException && error.message.trim().isNotEmpty) {
+      return error.message;
+    }
+
     return 'Something went wrong. Please try again.';
   }
 

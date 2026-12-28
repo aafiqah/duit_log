@@ -11,10 +11,7 @@ final getIt = GetIt.instance;
 
 Future<void> setupDependencies() async {
   // Supabase
-  await Supabase.initialize(
-    url: Env.supabaseUrl,
-    publishableKey: Env.supabaseAnonKey,
-  );
+  await Supabase.initialize(url: Env.supabaseUrl, publishableKey: Env.supabaseAnonKey);
 
   getIt.registerLazySingleton<SupabaseClient>(() => Supabase.instance.client);
 
@@ -29,9 +26,7 @@ Future<void> setupDependencies() async {
   );
 
   // Authentication Use Cases
-  getIt.registerLazySingleton<GetCurrentUser>(
-    () => GetCurrentUser(getIt<AuthRepository>()),
-  );
+  getIt.registerLazySingleton<GetCurrentUser>(() => GetCurrentUser(getIt<AuthRepository>()));
 
   getIt.registerLazySingleton<SignIn>(() => SignIn(getIt<AuthRepository>()));
 
@@ -39,9 +34,9 @@ Future<void> setupDependencies() async {
 
   getIt.registerLazySingleton<SignOut>(() => SignOut(getIt<AuthRepository>()));
 
-  getIt.registerLazySingleton<ResetPassword>(
-    () => ResetPassword(getIt<AuthRepository>()),
-  );
+  getIt.registerLazySingleton<ResetPassword>(() => ResetPassword(getIt<AuthRepository>()));
+
+  getIt.registerLazySingleton<UpdatePassword>(() => UpdatePassword(getIt<AuthRepository>()));
 
   // Authentication BLoC
   getIt.registerLazySingleton<AuthBloc>(
@@ -77,9 +72,7 @@ Future<void> setupDependencies() async {
 
   // GoRouter
   getIt.registerLazySingleton<GoRouter>(
-    () => AppRouter.create(
-      authNotifier: getIt<AuthRouterNotifier<AuthState>>(),
-    ),
+    () => AppRouter.create(authNotifier: getIt<AuthRouterNotifier<AuthState>>()),
     dispose: (router) => router.dispose(),
   );
 }
